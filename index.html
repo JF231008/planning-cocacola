@@ -190,6 +190,37 @@ tr:hover td{background:var(--bg2)}
 #wa-txt{width:100%;height:38vh;min-height:200px;resize:vertical;border:1px solid var(--brd);border-radius:10px;padding:10px;font-family:inherit;font-size:14px;line-height:1.45;color:var(--txt);background:var(--bg)}
 .wa-langs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
 .wa-langs .btn{height:44px;justify-content:center;padding:0 6px}
+/* Prioridades del planning */
+.mc-btn{text-align:left;font-family:inherit;color:inherit;cursor:pointer}
+.mc-btn:hover,.mc-btn.on{border-color:var(--pri)}
+.mc-btn.on{box-shadow:0 0 0 1px var(--pri)}
+.avisos{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;font-family:inherit;font-size:13px;line-height:1.4;background:var(--al-bg);color:var(--al-txt);border:1px solid var(--al-brd);border-radius:12px;padding:11px 14px;margin-bottom:12px;cursor:pointer}
+.avisos em{font-style:normal;text-decoration:underline;font-size:12px}
+.aviso{font-size:11px;color:var(--txt2);margin-top:3px;line-height:1.35}
+.aviso.urg{color:var(--al-txt);font-weight:600}
+.pasos{display:flex;gap:5px;flex-wrap:wrap}
+tr.grupo td,div.grupo,button.grupo{font-weight:700;font-size:13px;background:var(--wn-bg)!important;color:var(--wn-txt)}
+tr.grupo-1 td,div.grupo-1{background:var(--al-bg)!important;color:var(--al-txt)}
+tr.grupo-4 td,div.grupo-4{background:var(--mv-bg)!important;color:var(--mv-txt)}
+tr.grupo-5 td,button.grupo-5{background:var(--ok-bg)!important;color:var(--ok-txt)}
+tr.grupo-5 button{all:unset;cursor:pointer;display:block;width:100%}
+div.grupo,button.grupo{border-radius:10px;padding:10px 12px;border:none;text-align:left;font-family:inherit}
+button.grupo{cursor:pointer;min-height:44px}
+.vcard.vurg{border-color:var(--al-brd);border-left:4px solid #e24b4a}
+.x-marcas{display:flex;flex-direction:column;gap:10px;margin:14px 0;font-size:13px}
+.x-marcas label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.x-marcas input{width:18px;height:18px}
+.cnt-m{position:absolute;top:-5px;left:14px;font-size:10px;font-weight:700;line-height:1;margin:0;padding:3px 5px;border-radius:99px;background:#e24b4a;color:#fff}
+/* Colores de la hoja: amarillo cobrado, naranja por cobrar, verde con matrícula y sin factura */
+.h-am,.h-na,.h-ve{color:#2a2212!important;border-radius:5px;padding:2px 6px;font-weight:700;white-space:nowrap}
+.h-am{background:#ffee58}.h-na{background:#ffa726}.h-ve{background:#69db5c}
+.hoja-ley{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--txt2);margin:0 0 12px}
+.hoja-ley i{display:inline-block;width:14px;height:14px;border-radius:4px;padding:0;margin-right:5px;vertical-align:-2px}
+.stk-aviso{font-size:13px;display:flex;flex-direction:column;gap:3px;background:var(--bg2);border-radius:8px;padding:8px 12px}
+.stk-aviso .falta{color:var(--al-txt);font-weight:600}
+.cam{border-bottom:1px solid var(--brd);padding:7px 0;font-size:13px}
+.cam small{display:block;color:var(--txt2);font-size:11px}
+.cam div{overflow-wrap:anywhere}
 /* Responsive */
 @media(max-width:768px){
   .topbar .nav{display:none}
@@ -219,7 +250,9 @@ tr:hover td{background:var(--bg2)}
   #mplan .mc-v{font-size:15px!important}
   #page-planning .toolbar{display:grid;grid-template-columns:1fr auto}
   #page-planning .toolbar .nuevo{order:-1;grid-column:1/-1;height:46px;justify-content:center;font-size:15px}
-  #page-planning .toolbar #pl-prov,#page-planning .toolbar #pl-q{grid-column:1/-1}
+  #page-planning .toolbar #pl-q{grid-column:1/-1;order:3}
+  #btn-excel{justify-content:center}
+  .alert-item .pasos .btn,.vcard-btns .paso{height:42px;font-size:13px}
   .proc-lbl{font-size:7px}
   .proc-ico{font-size:17px}
   .proc-step{min-width:44px;padding:4px 3px}
@@ -258,9 +291,66 @@ tr:hover td{background:var(--bg2)}
 .notif-item .ni-txt{font-size:12px;color:var(--txt);line-height:1.4}
 .notif-item .ni-time{font-size:10px;color:var(--txt2);margin-top:2px}
 .notif-empty{padding:20px;text-align:center;font-size:12px;color:var(--txt2)}
+/* ── Acceso por enlace ── */
+body[data-rol="almacen"] .no-alm,body[data-rol="pedidos"] .no-ped{display:none!important}
+.page.vacio .con-datos{display:none!important}
+.sin-mes{display:none;text-align:center;padding:48px 16px;color:var(--txt2);font-size:15px}
+.page.vacio .sin-mes{display:block}
+/* ── Etiqueta y precio ── */
+.etiq{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid var(--brd);border-radius:10px;cursor:pointer;background:var(--sur)}
+.etiq input{width:24px;height:24px;flex-shrink:0;accent-color:var(--pri);cursor:pointer}
+.etiq b{display:block;font-size:14px}
+.etiq small{font-size:12px;color:var(--txt2)}
+.etiq:has(input:checked){border-color:var(--pri);background:var(--pri-l)}
+.precio-aviso{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.precio-aviso span{flex:1;min-width:180px}
+.precio-aviso.mal,.precio-aviso.ojo{padding:8px 12px;border-radius:8px;border:1px solid var(--wn-brd);background:var(--wn-bg);color:var(--wn-txt)}
+.precio-aviso.mal{border-color:var(--al-brd);background:var(--al-bg);color:var(--al-txt);font-weight:600}
+/* ── Comisiones ── */
+.semana{background:var(--sur);border:1px solid var(--brd);border-radius:12px;padding:12px 14px;margin-bottom:10px;max-width:760px}
+.semana summary{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sem-tit{font-weight:600;font-size:14px}
+.sem-tot{margin-left:auto;font-weight:700;font-size:16px}
+.semana .precio-aviso{margin-top:10px}
+.sem-fila{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--brd);font-size:13px}
+.semana summary+.sem-fila{margin-top:10px}
+.sem-dia{color:var(--txt2);width:42px;flex-shrink:0}
+.sem-cli{flex:1;min-width:0}
+.sem-cli small{display:block;font-size:11px;color:var(--txt2)}
+.sem-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;font-size:12px;color:var(--txt2)}
+.enlace-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
+@media(max-width:768px){.idioma-largo,#topdate{display:none}.bnav-btn{min-width:0;flex:1;padding:4px 1px}.bnav-btn .blbl{font-size:8px;letter-spacing:0}}
+.just{border-style:dashed;color:var(--txt2);margin-top:4px;white-space:nowrap}
+.just.hay{border-style:solid;background:var(--ok-bg);color:var(--ok-txt);font-weight:600}
+.jus{border:1px solid var(--brd);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.jus-cab{display:flex;align-items:center;gap:8px}
+.jus-cab>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.jus small{display:block;font-size:11px;color:var(--txt2)}
+.jus img{display:block;max-width:100%;max-height:60vh;margin:10px auto 0;border-radius:6px}
+.jus-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jus-nota{flex-basis:100%;font-size:12px;color:var(--txt2)}
+a.btn{text-decoration:none}
+label.btn{cursor:pointer}
+#cli-info{font-size:15px;line-height:1.6}
+#cli-msg.bien{color:var(--ok-txt);font-weight:600}
+#cli-msg.mal{color:var(--al-txt);font-weight:600}
 </style>
 </head>
 <body>
+
+<div id="cli" class="login" style="display:none">
+  <div class="login-box">
+    <h1>🥤 Justificante de pago</h1>
+    <div id="cli-info">Cargando...</div>
+    <div id="cli-form" style="display:none">
+      <p style="font-size:13px;color:var(--txt2);margin-bottom:12px">Haz una foto, elige una captura o adjunta el PDF de la transferencia.</p>
+      <label class="btn p" id="cli-btn" for="cli-f">📎 Elegir archivo y enviar</label>
+      <input type="file" id="cli-f" accept="image/*,application/pdf" style="display:none" onchange="enviarCliente(this)">
+    </div>
+    <div id="cli-msg" role="status"></div>
+    <button class="btn sm" id="cli-idioma" onclick="cambiarIdioma()" style="align-self:center;height:32px;font-size:13px"></button>
+  </div>
+</div>
 
 <div id="login" class="login" style="display:none">
   <div class="login-box">
@@ -275,11 +365,12 @@ tr:hover td{background:var(--bg2)}
     <h1>🥤 Coca-Cola</h1>
     <div class="nav">
       <button class="nav-btn on" onclick="showPage('planning')" id="nb-planning">🚛 Planning</button>
-      <button class="nav-btn" onclick="showPage('pedidos')" id="nb-pedidos">📋 Pedidos</button>
-      <button class="nav-btn" onclick="showPage('stock')" id="nb-stock">📦 Stock</button>
+      <button class="nav-btn no-alm" onclick="showPage('pedidos')" id="nb-pedidos">📋 Pedidos</button>
+      <button class="nav-btn no-ped" onclick="showPage('stock')" id="nb-stock">📦 Stock</button>
+      <button class="nav-btn no-alm no-ped" onclick="showPage('comisiones')" id="nb-comisiones">💶 Comisiones</button>
       <button class="nav-btn" onclick="showPage('alertas')" id="nb-alertas">🔔 Alertas <span class="cnt" id="acnt" style="display:none"></span></button>
-      <button class="nav-btn" onclick="showPage('historial')" id="nb-historial">📜 Historial</button>
-      <button class="nav-btn" onclick="showPage('contactos')" id="nb-contactos">👥 Contactos</button>
+      <button class="nav-btn no-ped" onclick="showPage('historial')" id="nb-historial">📜 Historial</button>
+      <button class="nav-btn no-alm" onclick="showPage('contactos')" id="nb-contactos">👥 Contactos</button>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:12px">
@@ -292,6 +383,7 @@ tr:hover td{background:var(--bg2)}
         <div class="notif-list" id="notif-list"><div class="notif-empty">Sin actividad reciente</div></div>
       </div>
     </div>
+    <button class="btn sm" id="idioma-btn" onclick="cambiarIdioma()" title="Cambiar idioma / Change language"></button>
     <button class="btn sm" onclick="openSettings()">⚙️ Ajustes</button>
   </div>
 </div>
@@ -302,46 +394,37 @@ tr:hover td{background:var(--bg2)}
 
   <!-- ─── PLANNING CAMIONES ─── -->
   <div id="page-planning" class="page on">
-    <div class="metrics" id="mplan"></div>
+    <div id="plavisos" class="con-datos"></div>
+    <div class="metrics con-datos" id="mplan"></div>
+    <div class="hoja-ley con-datos"><span><i class="h-am"></i>Cobrado</span><span><i class="h-na"></i>Falta cobrar</span><span><i class="h-ve"></i>Con matrícula y sin factura</span></div>
     <div class="toolbar">
       <input type="month" id="pl-mes" onchange="rPlanning()" title="Mes" style="min-width:unset">
-      <button class="btn" onclick="document.getElementById('pl-mes').value='';rPlanning()" title="Ver todos los meses">Todos</button>
-      <select id="pl-prov" onchange="rPlanning()"><option value="">Todos los orígenes</option></select>
-      <input type="search" id="pl-q" placeholder="🔍 Cliente, matrícula, factura..." oninput="rPlanning()">
-      <button class="btn p nuevo" onclick="openPedido()">🚛 Nuevo camión</button>
+      <button class="btn" id="pl-todos" onclick="verTodos()" title="Ver todos los meses">Todos</button>
+      <select id="pl-prov" class="con-datos" onchange="rPlanning()"><option value="">Todos los orígenes</option></select>
+      <input type="search" id="pl-q" class="con-datos" placeholder="🔍 Cliente, matrícula, factura..." oninput="rPlanning()">
+      <button class="btn con-datos no-alm" id="btn-excel" onclick="abrirExcel()">📊 Excel</button>
+      <button class="btn p nuevo no-alm" onclick="openPedido()">🚛 Nuevo camión</button>
     </div>
-    <div class="tw">
+    <div class="sin-mes">🚛 Sin camiones este mes</div>
+    <div class="tw con-datos">
       <table>
-        <thead><tr>
-          <th>Día</th>
-          <th>Carga</th>
-          <th>F. pedido</th>
-          <th>Origen</th>
-          <th>Cliente / Destino</th>
-          <th>Producto</th>
-          <th>Documento</th>
-          <th>Factura</th>
-          <th>F. cobro</th>
-          <th>Matrículas</th>
-          <th style="text-align:right">Precio</th>
-          <th style="text-align:right">Comisión</th>
-          <th>Estado</th>
-          <th></th>
-        </tr></thead>
+        <thead><tr><th>Día</th><th>Cliente / Origen</th><th>Producto</th><th>Estado</th><th>Siguiente paso</th><th>Matrículas</th><th>Factura / Doc.</th><th>Carga</th><th>F. pedido</th><th style="text-align:right">Precio</th><th class="no-alm" style="text-align:right">Comisión</th><th></th></tr></thead>
         <tbody id="pltbody"></tbody>
-        <tfoot id="pltfoot"></tfoot>
       </table>
     </div>
-    <div id="plcards" class="vcards-mobile"></div>
-    <div id="plresumen" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px"></div>
+    <div id="plcards" class="vcards-mobile con-datos"></div>
+    <div id="pltot" class="con-datos" style="font-size:12px;color:var(--txt2);margin-top:12px"></div>
+    <div id="plresumen" class="con-datos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px"></div>
   </div>
 
   <!-- ─── PEDIDOS ─── -->
   <div id="page-pedidos" class="page">
-    <div class="metrics" id="mped"></div>
+    <div class="metrics con-datos" id="mped"></div>
     <div class="toolbar">
-      <input type="search" id="sp" placeholder="🔍 Buscar pedido..." oninput="rPedidos()">
-      <select id="fp" onchange="rPedidos()">
+      <input type="month" id="pd-mes" onchange="rPedidos()" title="Mes" style="min-width:unset">
+      <button class="btn" id="pd-todos" onclick="document.getElementById('pd-mes').value='';rPedidos()" title="Ver todos los meses">Todos</button>
+      <input type="search" id="sp" class="con-datos" placeholder="🔍 Buscar pedido..." oninput="rPedidos()">
+      <select id="fp" class="con-datos" onchange="rPedidos()">
         <option value="">Todos los estados</option>
         <option value="1">📋 Pedido</option>
         <option value="2">⏳ Pend. Servir</option>
@@ -351,7 +434,8 @@ tr:hover td{background:var(--bg2)}
       </select>
       <button class="btn p" onclick="openPedido()">+ Nuevo pedido</button>
     </div>
-    <div class="tw" id="tbl-wrap">
+    <div class="sin-mes">🚛 Sin camiones este mes</div>
+    <div class="tw con-datos" id="tbl-wrap">
       <table>
         <thead><tr>
           <th>ID</th>
@@ -371,8 +455,8 @@ tr:hover td{background:var(--bg2)}
         <tfoot id="ptfoot"></tfoot>
       </table>
     </div>
-    <div id="pcards" class="vcards-mobile"></div>
-    <div class="rcount" id="prcount"></div>
+    <div id="pcards" class="vcards-mobile con-datos"></div>
+    <div class="rcount con-datos" id="prcount"></div>
   </div>
 
   <!-- ─── STOCK ─── -->
@@ -383,10 +467,23 @@ tr:hover td{background:var(--bg2)}
       <select id="fs" onchange="rStock()" style="height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--brd);background:var(--sur);font-size:13px">
         <option value="">Todas las gamas</option>
       </select>
-      <button class="btn" onclick="openIA()" style="background:#f0edf8;border-color:#c8b0e8;color:#6a3080">📄 Leer factura IA</button>
-      <button class="btn p" onclick="openStock()">+ Nuevo producto</button>
+      <button class="btn no-alm" onclick="openIA()" style="background:#f0edf8;border-color:#c8b0e8;color:#6a3080">📄 Leer factura IA</button>
+      <button class="btn no-alm" onclick="openStock()">+ Nuevo producto</button>
     </div>
     <div id="sgrid" class="stock-grid"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;max-width:760px">
+      <div class="sec-title" style="margin:0">📥 Entradas previstas</div>
+      <button class="btn p" onclick="openEntrada()">+ Entrada prevista</button>
+    </div>
+    <div id="ent-lista" style="max-width:760px"></div>
+  </div>
+
+  <!-- ─── COMISIONES ─── -->
+  <div id="page-comisiones" class="page">
+    <div class="toolbar"><input type="month" id="com-mes" onchange="rComisiones()" title="Mes" style="min-width:unset"></div>
+    <div class="sin-mes">🚛 Sin camiones este mes</div>
+    <div class="metrics con-datos" id="com-tot" style="max-width:760px"></div>
+    <div id="com-lista"></div>
   </div>
 
   <!-- ─── ALERTAS ─── -->
@@ -440,11 +537,12 @@ tr:hover td{background:var(--bg2)}
 <div class="bottom-nav">
   <div class="bottom-nav-inner">
     <button class="bnav-btn on" onclick="showPage('planning')" id="bn-planning"><span class="bico">🚛</span><span class="blbl">Planning</span></button>
-    <button class="bnav-btn" onclick="showPage('pedidos')" id="bn-pedidos"><span class="bico">📋</span><span class="blbl">Pedidos</span></button>
-    <button class="bnav-btn" onclick="showPage('stock')" id="bn-stock"><span class="bico">📦</span><span class="blbl">Stock</span></button>
-    <button class="bnav-btn" onclick="showPage('alertas')" id="bn-alertas"><span class="bico">🔔</span><span class="blbl">Alertas</span></button>
-    <button class="bnav-btn" onclick="showPage('historial')" id="bn-historial"><span class="bico">📜</span><span class="blbl">Historial</span></button>
-    <button class="bnav-btn" onclick="showPage('contactos')" id="bn-contactos"><span class="bico">👥</span><span class="blbl">Contactos</span></button>
+    <button class="bnav-btn no-alm" onclick="showPage('pedidos')" id="bn-pedidos"><span class="bico">📋</span><span class="blbl">Pedidos</span></button>
+    <button class="bnav-btn no-ped" onclick="showPage('stock')" id="bn-stock"><span class="bico">📦</span><span class="blbl">Stock</span></button>
+    <button class="bnav-btn no-alm no-ped" onclick="showPage('comisiones')" id="bn-comisiones"><span class="bico">💶</span><span class="blbl">Comisión</span></button>
+    <button class="bnav-btn" onclick="showPage('alertas')" id="bn-alertas"><span class="bico" style="position:relative">🔔<span class="cnt cnt-m" id="acnt-m" style="display:none"></span></span><span class="blbl">Alertas</span></button>
+    <button class="bnav-btn no-ped" onclick="showPage('historial')" id="bn-historial"><span class="bico">📜</span><span class="blbl">Historial</span></button>
+    <button class="bnav-btn no-alm" onclick="showPage('contactos')" id="bn-contactos"><span class="bico">👥</span><span class="blbl">Contactos</span></button>
   </div>
 </div>
 
@@ -477,25 +575,27 @@ tr:hover td{background:var(--bg2)}
       <div class="fl fgf"><label for="i-prov">Proveedor (origen)</label><div class="chips" id="prov-chips"></div><input type="text" id="i-prov" list="prov-list" placeholder="Otro proveedor" autocomplete="off" oninput="pintarProvs()"><datalist id="prov-list"></datalist></div>
       <div class="fl"><label for="i-fcarga">Día de carga</label><input type="date" id="i-fcarga"></div>
       <div class="fl"><label for="i-fprev">Día de entrega</label><input type="date" id="i-fprev"></div>
-      <div class="fl"><label for="i-palr">Palets Regular</label><input type="number" inputmode="numeric" id="i-palr" min="0" placeholder="0"></div>
-      <div class="fl"><label for="i-palz">Palets Zero</label><input type="number" inputmode="numeric" id="i-palz" min="0" placeholder="0"></div>
-      <div class="fl"><label for="i-precio">Precio €/caja</label><input type="number" inputmode="decimal" id="i-precio" min="0" step="0.001" placeholder="0.00"></div>
+      <div class="fl"><label for="i-palr">Palets Regular</label><input type="number" inputmode="numeric" id="i-palr" min="0" placeholder="0" oninput="revisarStock()"></div>
+      <div class="fl"><label for="i-palz">Palets Zero</label><input type="number" inputmode="numeric" id="i-palz" min="0" placeholder="0" oninput="revisarStock()"></div>
+      <div id="stock-aviso" class="fgf stk-aviso" role="status" style="display:none"></div>
+      <label class="etiq fgf"><input type="checkbox" id="i-etiq" value="si" onchange="revisarPrecio()"><span><b>🏷️ Etiqueta</b><small>Márcala si el camión va etiquetado</small></span></label>
+      <div class="fl"><label for="i-precio">Precio €/caja</label><input type="number" inputmode="decimal" id="i-precio" min="0" step="0.001" placeholder="0.00" oninput="revisarPrecio()"></div>
       <div class="fl"><label for="i-comi">Comisión €</label><input type="number" inputmode="decimal" id="i-comi" min="0" step="0.01" placeholder="0.00"></div>
+      <div id="precio-aviso" class="fgf precio-aviso" role="status"></div>
       <div class="fl fgf"><label for="i-notas">Notas (salen en el WhatsApp)</label><input type="text" id="i-notas" placeholder="Opcional"></div>
     </div>
     <div class="mas-tit">Más datos (opcional, puedes añadirlos después)</div>
     <details class="mas"><summary>🚛 Matrículas y transporte <span></span></summary><div class="mas-in fg">
       <div class="fl fgf"><label>Matrículas (tractora - remolque)</label><input type="text" id="i-matr" placeholder="1234ABC-R1234BCD" style="text-transform:uppercase"></div>
-      <div class="fl"><label>Etiquetada</label><select id="i-etiq"><option value="">No</option><option value="si">Sí (ETIQ)</option></select></div>
       <div class="fl"><label>Transporte</label><select id="i-recoge"><option value="">Nuestro transporte</option><option value="si">Recoge cliente</option></select></div>
       <div class="fl fgf"><label>Documento (proforma)</label><input type="text" id="i-doc" placeholder="Ej: PR0260310"></div>
       <div class="fl fgf"><label>Incidencias (internas, no salen en el WhatsApp)</label><input type="text" id="i-incid" placeholder="Ej: mojado, no servido, servir el mes que viene…"></div>
     </div></details>
     <details class="mas"><summary>🧾 Albarán, factura y cobro <span></span></summary><div class="mas-in fg">
-      <div class="fl"><label>Nº Albarán</label><input type="text" id="i-alb"></div>
-      <div class="fl"><label>Fecha albarán</label><input type="date" id="i-falb"></div>
-      <div class="fl"><label>Nº Factura</label><input type="text" id="i-fac"></div>
-      <div class="fl"><label>Fecha factura</label><input type="date" id="i-ffac"></div>
+      <div class="fl no-ped"><label>Nº Albarán</label><input type="text" id="i-alb"></div>
+      <div class="fl no-ped"><label>Servido el día</label><input type="date" id="i-falb"></div>
+      <div class="fl no-ped"><label>Nº Factura</label><input type="text" id="i-fac"></div>
+      <div class="fl no-ped"><label>Fecha factura</label><input type="date" id="i-ffac"></div>
       <div class="fl"><label>Importe (€)</label><input type="number" inputmode="decimal" id="i-imp" min="0" step="0.01" placeholder="0.00"></div>
       <div class="fl"><label>Fecha cobro</label><input type="date" id="i-cob"></div>
     </div></details>
@@ -517,7 +617,7 @@ tr:hover td{background:var(--bg2)}
       <div class="fl"><label>NIF / CIF / VAT</label><input type="text" id="i-nif" placeholder="B12345678 · FR12345…" style="text-transform:uppercase"></div>
       <div class="fl"><label>Fecha del pedido</label><input type="date" id="i-fpedido"></div>
     </div></details>
-    <details class="mas"><summary>📦 Cajas por producto (descuenta stock) <span></span></summary><div class="mas-in">
+    <details class="mas"><summary>📦 Cajas por producto (salen en el WhatsApp) <span></span></summary><div class="mas-in">
       <table class="lineas-tbl">
         <thead><tr><th style="width:40%">Producto</th><th style="width:10%">Cód.</th><th style="width:16%">Cajas</th><th style="width:22%">Tarifa €/caja</th><th style="width:12%"></th></tr></thead>
         <tbody id="lineas-body"></tbody>
@@ -525,6 +625,7 @@ tr:hover td{background:var(--bg2)}
       <button type="button" class="add-linea" onclick="addLinea()">+ Añadir producto</button>
       <button type="button" class="add-linea" onclick="addLineaExtra()" style="background:#f0edf8;border-color:#c8b0e8;color:#6a3080;margin-top:4px">+ Añadir concepto extra</button>
     </div></details>
+    <details class="mas" id="cam-det" ontoggle="if(this.open)verCambios()"><summary>🕘 Quién ha cambiado qué <span></span></summary><div class="mas-in" id="cam-lista"></div></details>
     <div class="mbt">
       <button class="btn danger" id="delbtn" onclick="delPedidoEdit()" style="display:none" aria-label="Eliminar">🗑 Eliminar</button>
       <div class="hueco" style="flex:1"></div>
@@ -532,6 +633,49 @@ tr:hover td{background:var(--bg2)}
       <button class="btn wa" onclick="savePedidoYWA()">💬 Guardar y WhatsApp</button>
       <button class="btn p" onclick="savePedido()">💾 Guardar</button>
     </div>
+  </div>
+</div>
+
+<!-- Cambio rápido -->
+<div id="rapov" class="ov" style="display:none" onclick="if(event.target===this)cerrar()">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-title"><span id="raptit"></span><button class="btn sm" onclick="cerrar()">✕</button></div>
+    <div id="rapinfo" style="font-size:13px;margin-bottom:12px"></div>
+    <div class="fg" id="rapcampos"></div>
+    <div class="mbt"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" onclick="saveRapido()">💾 Guardar</button></div>
+  </div>
+</div>
+
+<!-- Justificantes -->
+<div id="jusov" class="ov" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-title"><span id="justit"></span><button class="btn sm" onclick="closeModal()" aria-label="Cerrar">✕</button></div>
+    <div id="jusinfo" style="font-size:13px;margin-bottom:12px"></div>
+    <div id="juslista"></div>
+    <div class="jus-acc"><label class="btn p" for="jus-f" id="jus-sub"></label><input type="file" id="jus-f" accept="image/*,application/pdf" style="display:none" onchange="subirJust(this)"><span id="juscobro"></span></div>
+    <div class="jus-acc" id="jusped"></div>
+  </div>
+</div>
+
+<!-- Excel -->
+<div id="xlov" class="ov" style="display:none" onclick="if(event.target===this)cerrar()">
+  <div class="modal" style="max-width:460px" onchange="resumenExcel()">
+    <div class="modal-title"><span>📊 Sacar Excel</span><button class="btn sm" onclick="cerrar()">✕</button></div>
+    <div class="fg">
+      <div class="fl fgf"><label for="x-tipo">¿Para quién es?</label><select id="x-tipo"><option value="prov">Para el proveedor (comparar facturas)</option><option value="int">Interno, con todo</option></select></div>
+      <div class="fl x-prov"><label for="x-prov">Proveedor</label><select id="x-prov"></select></div>
+      <div class="fl x-prov"><label for="x-idioma">Idioma</label><select id="x-idioma"><option value="es">Español</option><option value="en">English</option></select></div>
+      <div class="fl"><label for="x-desde">Cargados desde</label><input type="date" id="x-desde"></div>
+      <div class="fl"><label for="x-hasta">Hasta</label><input type="date" id="x-hasta"></div>
+    </div>
+    <div class="x-marcas">
+      <label><input type="checkbox" id="x-fac"> Solo los que ya tienen factura</label>
+      <label class="x-prov"><input type="checkbox" id="x-precio" checked> Incluir el precio por caja</label>
+      <label class="x-prov"><input type="checkbox" id="x-cobro"> Incluir la fecha de cobro</label>
+    </div>
+    <div style="font-size:13px;font-weight:600" id="x-res"></div>
+    <div style="font-size:12px;color:var(--txt2);margin-top:4px" id="x-nota"></div>
+    <div class="mbt"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn wa" id="x-comp" onclick="compartirExcel()">📤 Compartir</button><button class="btn p" onclick="bajarExcel()">⬇️ Descargar</button></div>
   </div>
 </div>
 
@@ -543,8 +687,8 @@ tr:hover td{background:var(--bg2)}
       <div class="fl fgf"><label>Nombre del producto</label><input type="text" id="i-sprod" placeholder="Ej: Coca-Cola Original"></div>
       <div class="fl"><label>Código de producto</label><input type="text" id="i-scodigo" placeholder="Ej: 01" maxlength="10"></div>
       <div class="fl"><label>Gama / Categoría</label><input type="text" id="i-sgama" placeholder="Ej: Refrescos"></div>
-      <div class="fl"><label>Stock actual (cajas)</label><input type="number" id="i-scajas" min="0" placeholder="0"></div>
-      <div class="fl"><label>Mínimo de alerta (cajas)</label><input type="number" id="i-smin" min="0" placeholder="10"></div>
+      <div class="fl"><label>Stock actual (palets)</label><input type="number" id="i-scajas" min="0" placeholder="0"></div>
+      <div class="fl"><label>Mínimo de alerta (palets)</label><input type="number" id="i-smin" min="0" placeholder="10"></div>
       <div class="fl"><label>Nº Lote</label><input type="text" id="i-slote" placeholder="Ej: L-2026-001"></div>
       <div class="fl"><label>Referencia / Ítem</label><input type="text" id="i-sref" placeholder="Ej: CC-ORG-001"></div>
       <div class="fl"><label>Caducidad</label><input type="date" id="i-scaducidad"></div>
@@ -559,12 +703,27 @@ tr:hover td{background:var(--bg2)}
   </div>
 </div>
 
+<!-- Entrada prevista -->
+<div id="entov" class="ov" style="display:none" onclick="if(event.target===this)cerrar()">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-title"><span id="enttitle"></span><button class="btn sm" onclick="cerrar()" aria-label="Cerrar">✕</button></div>
+    <div class="fg">
+      <div class="fl fgf"><label for="e-prod">Producto</label><select id="e-prod"></select></div>
+      <div class="fl"><label for="e-cajas">Palets</label><input type="number" inputmode="numeric" id="e-cajas" min="1" placeholder="0"></div>
+      <div class="fl"><label for="e-fecha">Llega el día</label><input type="date" id="e-fecha"></div>
+      <div class="fl"><label for="e-prov">Proveedor</label><input type="text" id="e-prov" list="prov-list" placeholder="Opcional" autocomplete="off"></div>
+      <div class="fl fgf"><label for="e-notas">Notas</label><input type="text" id="e-notas" placeholder="Opcional"></div>
+    </div>
+    <div class="mbt"><button class="btn danger" id="entdel" onclick="delEntrada()">🗑 Eliminar</button><div style="flex:1"></div><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" onclick="saveEntrada()">💾 Guardar</button></div>
+  </div>
+</div>
+
 <!-- Movimiento stock -->
 <div id="movov" class="ov" style="display:none" onclick="if(event.target===this)cerrar()">
   <div class="modal" style="max-width:380px">
     <div class="modal-title"><span id="movtitle">Entrada de stock</span><button class="btn sm" onclick="cerrar()">✕</button></div>
     <div class="fg">
-      <div class="fl"><label>Cajas</label><input type="number" id="i-movcajas" min="1" placeholder="0"></div>
+      <div class="fl"><label>Palets</label><input type="number" id="i-movcajas" min="1" placeholder="0"></div>
       <div class="fl"><label>Fecha</label><input type="date" id="i-movfecha"></div>
       <div class="fl fgf"><label>Referencia (albarán, pedido...)</label><input type="text" id="i-movref" placeholder="Opcional"></div>
       <div class="fl fgf"><label>Notas</label><input type="text" id="i-movnotas" placeholder="Opcional"></div>
@@ -624,13 +783,22 @@ tr:hover td{background:var(--bg2)}
       <input type="password" id="i-editpin" placeholder="Deja vacío para sin restricción" style="font-size:15px;letter-spacing:2px">
       <span style="font-size:11px;color:var(--txt2);margin-top:3px">Si se establece, se pedirá al editar o añadir movimientos de stock.</span>
     </div>
-    <div class="fl" style="margin-bottom:12px">
+    <div class="fl no-ped" style="margin-bottom:12px">
       <label>🤖 Clave API Groq — <a href="https://console.groq.com/keys" target="_blank" style="color:var(--pri)">console.groq.com/keys</a> (gratis, sin tarjeta)</label>
       <input type="password" id="i-claudekey" placeholder="gsk_..." style="font-size:13px;letter-spacing:1px">
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--brd);padding-top:12px;margin-bottom:14px;font-size:12px;color:var(--txt2)">
-      <span>Quien tenga el enlace puede ver y cambiar todo.</span>
-      <button class="btn sm" onclick="copiarEnlace()">🔗 Copiar enlace</button>
+    <div class="no-alm no-ped" style="border-top:1px solid var(--brd);padding-top:12px;margin-bottom:14px">
+      <div class="sec-title">🏷️ Precios fijos por caja</div>
+      <div class="fg" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="fl"><label for="a-etiq">Con etiqueta</label><input type="number" inputmode="decimal" id="a-etiq" min="0" step="0.001"></div>
+        <div class="fl"><label for="a-sin">Sin etiqueta</label><input type="number" inputmode="decimal" id="a-sin" min="0" step="0.001"></div>
+        <div class="fl"><label for="a-margen">Avisa desde ±</label><input type="number" inputmode="decimal" id="a-margen" min="0" step="0.001"></div>
+      </div>
+    </div>
+    <div class="no-alm no-ped" style="border-top:1px solid var(--brd);padding-top:12px;margin-bottom:14px">
+      <div class="sec-title">🔗 Un enlace para cada persona</div>
+      <div id="a-enlaces"></div>
+      <div style="font-size:12px;color:var(--txt2);margin-top:4px">Cada enlace enseña solo su parte. No des el de acceso completo a quien no deba verlo todo.</div>
     </div>
     <div class="mbt">
       <button class="btn" onclick="closeModal()">Cancelar</button>
@@ -646,10 +814,10 @@ tr:hover td{background:var(--bg2)}
     <label id="ia-drop" for="ia-img" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px dashed #c8b0e8;border-radius:12px;padding:28px 16px;background:#f9f6ff;cursor:pointer;margin-bottom:14px;text-align:center">
       <span style="font-size:2rem">📎</span>
       <span style="font-weight:600;color:#6a3080">Adjunta la factura</span>
-      <span style="font-size:0.82rem;color:#888">PDF, foto o captura de pantalla<br>Toca aquí para seleccionar o arrastra el archivo</span>
+      <span style="font-size:0.82rem;color:#888">Foto o captura de pantalla<br>Toca aquí para seleccionar o arrastra el archivo</span>
       <span id="ia-fname" style="font-size:0.82rem;color:#6a3080;font-weight:600"></span>
     </label>
-    <input type="file" id="ia-img" accept="image/*,.pdf,application/pdf" style="display:none" onchange="document.getElementById('ia-fname').textContent=this.files[0]?'✅ '+this.files[0].name:''">
+    <input type="file" id="ia-img" accept="image/*" style="display:none" onchange="document.getElementById('ia-fname').textContent=this.files[0]?'✅ '+this.files[0].name:''">
     <div style="margin-bottom:14px">
     <div id="ia-status" style="font-size:0.9rem;min-height:22px;color:var(--pri);margin-bottom:6px"></div>
     <div id="ia-result" style="display:none;overflow-x:auto;margin-bottom:10px"></div>
@@ -672,21 +840,137 @@ tr:hover td{background:var(--bg2)}
       <button class="btn" data-wa-lang="en" onclick="verWA('en')">🇬🇧 English</button>
       <button class="btn" data-wa-lang="both" onclick="verWA('both')">🇪🇸 + 🇬🇧</button>
     </div>
-    <div id="wa-aviso" style="display:none;font-size:12px;background:var(--wn-bg);color:var(--wn-txt);border:1px solid var(--wn-brd);border-radius:8px;padding:8px 10px;margin-bottom:10px">Las notas y los conceptos extra no se traducen solos. Si están en español, cámbialos aquí abajo antes de enviar.</div>
-    <textarea id="wa-txt" aria-label="Mensaje"></textarea>
-    <button class="btn wa" onclick="enviarWA()" style="width:100%;height:48px;justify-content:center;font-size:15px;margin-top:10px">Abrir WhatsApp</button>
+    <div id="wa-aviso" style="display:none;font-size:12px;background:var(--wn-bg);color:var(--wn-txt);border:1px solid var(--wn-brd);border-radius:8px;padding:8px 10px;margin-bottom:10px"></div>
+    <textarea id="wa-txt" aria-label="Mensaje" oninput="_waTocado=true"></textarea>
+    <button class="btn wa" id="wa-enviar" onclick="enviarWA()" style="width:100%;height:48px;justify-content:center;font-size:15px;margin-top:10px">Abrir WhatsApp</button>
   </div>
 </div>
 
 <script>
+// ─── IDIOMA DE LA APP ────────────────────────────────────────────────────────
+// La app está escrita en español. En inglés se traducen los textos al pintarse; lo que escribís vosotros no se toca.
+const LANG=(()=>{const h=/[#&]j=.*&l=(en|es)/.exec(location.hash);if(h)return h[1];try{return localStorage.getItem('cc_idioma')==='en'?'en':'es';}catch{return'es';}})();
+const LOC=LANG==='en'?'en-GB':'es-ES';
+function cambiarIdioma(){if(/[#&]l=/.test(location.hash)){location.replace(location.pathname+location.search+location.hash.replace(/l=\w+/,'l='+(LANG==='en'?'es':'en')));location.reload();return;}try{localStorage.setItem('cc_idioma',LANG==='en'?'es':'en');}catch{}location.reload();}
+const EN_TXT=`
+Reintentar=Try again|Pedidos=Orders|Alertas=Alerts|Historial=History|Contactos=Contacts|Comisiones=Commissions|Comisión=Commission|Ajustes=Settings
+Actividad reciente=Recent activity|Marcar leído=Mark as read|Sin actividad reciente=No recent activity|Actualizar datos=Refresh data|Actividad=Activity
+No se han podido cargar todos los datos. Lo que ves puede estar incompleto: comprueba la conexión y pulsa 🔄=Some data could not be loaded. What you see may be incomplete: check your connection and press 🔄
+Mes=Month|Todos=All|Ver todos los meses=Show all months|Todos los orígenes=All suppliers|Cliente, matrícula, factura=Customer, plate, invoice|Nuevo camión=New truck
+Sin camiones este mes=No trucks this month|Día=Day|Cliente / Origen=Customer / Supplier|Producto=Product|Estado=Status|Siguiente paso=Next step|Matrículas=Plates|Factura / Doc=Invoice / Doc|Carga=Loading|F. pedido=Ordered|Precio=Price
+Buscar pedido=Search orders|Todos los estados=All statuses|Pedido=Order|Pend. Servir=To dispatch|Pend. Factura=Invoice missing|Pend. Cobro=Payment due|Cobrado=Paid|Nuevo pedido=New order
+Proceso=Progress|F. Pedido=Ordered|F. Prevista=Expected|Cliente=Customer|Dirección entrega=Delivery address|Productos=Products|Cajas=Cases|Albarán=Delivery note|Factura=Invoice|Cobro=Payment|Acciones=Actions
+Buscar producto=Search products|Todas las gamas=All ranges|Leer factura IA=Read invoice with AI|Nuevo producto=New product|Entradas previstas=Expected deliveries|Entrada prevista=Expected delivery
+Buscar=Search|Todos los productos=All products|Todas las operaciones=All movements|Entradas=In|Salidas=Out|Desde=From|Hasta=To|Borrar fechas=Clear dates|Seleccionar=Select|Eliminar seleccionados (=Delete selected (
+Buscar contacto=Search contacts|Clientes=Customers|Proveedores=Suppliers|Importar clientes=Import customers|Sincronizar NIFs=Sync tax IDs|Nuevo contacto=New contact
+P. Servir=To dispatch|Toca para elegir o escribe=Tap to choose or type|Proveedor (origen)=Supplier|Otro proveedor=Other supplier|Día de carga=Loading day|Día de entrega=Delivery day|Palets Regular=Regular pallets|Palets Zero=Zero pallets
+Etiqueta=Label|Márcala si el camión va etiquetado=Tick it if the truck is labelled|Precio €/caja=Price €/case|Comisión €=Commission €|Notas (salen en el WhatsApp)=Notes (included in the WhatsApp)|Opcional=Optional
+Más datos (opcional, puedes añadirlos después)=More details (optional, you can add them later)|Matrículas y transporte=Plates and transport|Matrículas (tractora - remolque)=Plates (truck - trailer)|Transporte=Transport|Nuestro transporte=Our transport|Recoge cliente=Customer collects|RECOGE CLIENTE=CUSTOMER COLLECTS
+Documento (proforma)=Document (proforma)|Ej: PR0260310=E.g. PR0260310|Incidencias (internas, no salen en el WhatsApp)=Issues (internal, not in the WhatsApp)|Ej: mojado, no servido, servir el mes que viene=E.g. wet, not delivered, deliver next month
+Albarán, factura y cobro=Delivery note, invoice and payment|Nº Albarán=Delivery note no.|Servido el día=Dispatched on|Nº Factura=Invoice no.|Fecha factura=Invoice date|Importe (€)=Amount (€)|Fecha cobro=Payment date
+Dirección y horarios=Address and times|Dirección de entrega=Delivery address|Dirección donde se entregará=Where it will be delivered|Direcciones guardadas de este cliente=Saved addresses for this customer|Hora de recogida=Pickup time|Hora de entrega=Delivery time|Horario del almacén=Warehouse hours
+— Sin especificar —=— Not specified —|Lunes a Viernes=Monday to Friday|Lunes a Sábado=Monday to Saturday|Lunes a Domingo=Monday to Sunday|Martes a Sábado=Tuesday to Saturday|De=From|a=to|NIF / CIF / VAT=Tax ID / VAT|Fecha del pedido=Order date
+Cajas por producto (salen en el WhatsApp)=Cases per product (included in the WhatsApp)|Cajas por producto=Cases per product|Cód=Code|Tarifa €/caja=Rate €/case|Añadir producto=Add product|Añadir concepto extra=Add extra item|— Seleccionar —=— Select —|Concepto extra (escribe aquí)=Extra item (type here)
+Eliminar=Delete|Cancelar=Cancel|Guardar y WhatsApp=Save and WhatsApp|Guardar=Save|Editar camión=Edit truck|Nuevo camión (copia)=New truck (copy)|Cerrar=Close|Editar=Edit|Duplicar camión=Duplicate truck|Duplicar=Duplicate
+Sacar Excel=Export Excel|¿Para quién es=Who is it for|Para el proveedor (comparar facturas)=For the supplier (compare invoices)|Interno, con todo=Internal, everything|Proveedor=Supplier|Idioma=Language|Cargados desde=Loaded from
+Solo los que ya tienen factura=Only those already invoiced|Incluir el precio por caja=Include price per case|Incluir la fecha de cobro=Include payment date|Compartir=Share|Descargar=Download
+No lleva comisiones, incidencias ni notas internas=No commissions, issues or internal notes included|Lleva comisiones e incidencias: es solo para vosotros=Includes commissions and issues: internal use only|No hay camiones con estos filtros=No trucks match these filters
+Nombre del producto=Product name|Ej: Coca-Cola Original=E.g. Coca-Cola Original|Código de producto=Product code|Ej: 01=E.g. 01|Gama / Categoría=Range / Category|Ej: Refrescos=E.g. Soft drinks|Refrescos=Soft drinks|Stock actual (palets)=Current stock (pallets)|Mínimo de alerta (palets)=Alert minimum (pallets)|Nº Lote=Batch no.|Ej: L-2026-001=E.g. L-2026-001|Referencia / Ítem=Reference / Item|Ej: CC-ORG-001=E.g. CC-ORG-001|Caducidad=Expiry date|Notas=Notes|Observaciones=Remarks|Editar producto=Edit product
+Entrada de stock=Stock in|Fecha=Date|Referencia (albarán, pedido...)=Reference (delivery note, order...)|Confirmar=Confirm|Confirmar entrada=Confirm stock in|Confirmar salida=Confirm stock out|Entrada=In|Salida=Out
+Nombre / Razón social=Name / Company|Nombre o razón social=Name or company|Tipo=Type|Persona de contacto=Contact person|Nombre de la persona (opcional)=Person's name (optional)|Teléfono=Phone|email@ejemplo.com=email@example.com|Dirección fiscal=Registered address|Direcciones de envío adicionales=Additional delivery addresses|Dirección=Address|Añadir dirección de envío=Add delivery address|Dirección de envío=Delivery address|Ej: Almacén, Tienda=E.g. Warehouse, Shop|Editar contacto=Edit contact|Fiscal=Registered|Envío=Delivery
+Número WhatsApp fijo (sin + ni espacios)=Default WhatsApp number (no + or spaces)|Ej: 34612345678=E.g. 34612345678|Formato=Format|código de país + número sin espacios ni «+»=country code + number, no spaces or «+»|España →=Spain →|seguido del número (ej=followed by the number (e.g.
+PIN de edición de stock (opcional)=Stock editing PIN (optional)|Deja vacío para sin restricción=Leave empty for no restriction|Si se establece, se pedirá al editar o añadir movimientos de stock=If set, it is requested when editing or adding stock movements|Clave API Groq —=Groq API key —|(gratis, sin tarjeta)=(free, no card)
+Precios fijos por caja=Fixed prices per case|Con etiqueta=Labelled|Sin etiqueta=Unlabelled|Avisa desde ±=Warn from ±|Un enlace para cada persona=One link per person|Copiar=Copy
+Cada enlace enseña solo su parte. No des el de acceso completo a quien no deba verlo todo=Each link only shows its own part. Don't give the full access link to anyone who shouldn't see everything
+Acceso completo=Full access|Abu y su hermano: entradas de stock y facturas=Abu and brother: stock deliveries and invoices|Francesc: pedidos, matrículas y cobros=Francesc: orders, plates and payments
+Leer factura con IA=Read invoice with AI|Adjunta la factura=Attach the invoice|Foto o captura de pantalla=Photo or screenshot|Selecciona una foto o una captura=Choose a photo or a screenshot|La IA solo lee fotos y capturas, no PDF=The AI only reads photos and screenshots, not PDFs|No se ha podido conectar con la IA=Could not connect to the AI|La IA no ha devuelto datos que se puedan leer=The AI did not return readable data|Toca aquí para seleccionar o arrastra el archivo=Tap here to choose or drag the file|Aplicar al stock=Apply to stock|Analizar factura=Analyse invoice
+Falta la clave API=API key missing|Ve a ⚙️ Ajustes y guarda tu clave de Groq=Go to ⚙️ Settings and save your Groq key|Abre la app desde una dirección HTTPS=Open the app from an HTTPS address|(por ejemplo, GitHub Pages)=(for example, GitHub Pages)|Listo. Adjunta la factura y pulsa Analizar=Ready. Attach the invoice and press Analyse
+Enviar por WhatsApp=Send by WhatsApp|Mensaje=Message|Abrir WhatsApp=Open WhatsApp|Traduciendo la nota=Translating the note|Nota traducida. Dale un vistazo antes de enviar=Note translated. Have a quick look before sending|La nota no se ha podido traducir. Cámbiala aquí abajo antes de enviar=The note could not be translated. Change it below before sending
+Abre la app con el enlace completo que te han pasado. A esta dirección le falta la parte final=Open the app with the full link you were given. This address is missing its last part|Falta preparar la base de datos: ejecuta supabase-cocacola.sql en Supabase=The database is not ready: run supabase-cocacola.sql in Supabase|Este enlace ya no es válido. Pide el enlace nuevo=This link is no longer valid. Ask for the new one
+Enlace copiado=Link copied|Copia este enlace=Copy this link|Cargando=Loading|Guardando=Saving|Eliminando=Deleting|Actualizando stock=Updating stock|Importando clientes=Importing customers|Sincronizando NIFs=Syncing tax IDs
+No hay conexión con la base de datos=No connection to the database|Se ha cortado la conexión y no sabemos si llegó a guardarse. Pulsa 🔄 y compruébalo antes de repetir=The connection dropped and we don't know if it was saved. Press 🔄 and check before trying again|Ese registro ya no existe: puede que otra persona lo haya eliminado=That record no longer exists: someone else may have deleted it
+Este pedido ya no existe: otra persona lo ha eliminado=This order no longer exists: someone else deleted it|Este producto ya no existe=This product no longer exists|Esta entrada ya estaba recibida o ya no existe=This delivery was already received or no longer exists|Con este enlace no se pueden cambiar las facturas=Invoices cannot be changed with this link|Este enlace no puede hacer este cambio=This link cannot make this change|Movimiento de stock no válido=Invalid stock movement
+Hay cambios sin guardar. ¿Salir sin guardar=There are unsaved changes. Leave without saving|Cliente nuevo: se guardará con este nombre=New customer: it will be saved with this name
+Falta el cliente=Customer missing|No se ha podido guardar el pedido=The order could not be saved|No se ha podido eliminar el pedido=The order could not be deleted|No se ha podido guardar=Could not save|No se ha podido eliminar=Could not delete|¿Eliminar este pedido=Delete this order|¿Eliminar este producto=Delete this product|¿Eliminar este contacto=Delete this contact|¿Eliminar esta entrada prevista=Delete this expected delivery
+No se puede guardar con este precio=It cannot be saved with this price|Revisa el precio=Check the price|¿Guardar de todos modos=Save anyway|Pon los dos precios fijos y la diferencia que avisa=Enter both fixed prices and the warning difference|Ajustes guardados=Settings saved
+Por servir · sin matrícula=To dispatch · no plates|Por servir · con matrícula=To dispatch · with plates|Servidos · falta la factura=Dispatched · invoice missing|Facturados · falta cobrar=Invoiced · payment due|Sin matrícula=No plates|Por servir=To dispatch|Falta factura=Invoice missing|Por cobrar=Payment due|Cobrados=Paid
+Falta la fecha de carga=Loading date missing|Cobrado, pero falta la factura=Paid, but invoice missing|Falta la factura=Invoice missing|Falta cobrar=Payment due|Carga hoy=Loads today|Carga mañana=Loads tomorrow
+Matrícula=Plates|Servido=Dispatched|Fecha de carga=Loading date|Matrícula puesta=Plates added|Marcar como servido=Mark as dispatched|Matrículas (si las tienes)=Plates (if you have them)|Camión servido=Truck dispatched|Poner la factura=Add the invoice|Nº de factura=Invoice no.|Fecha de la factura=Invoice date|Factura puesta=Invoice added|Marcar como cobrado=Mark as paid|Cobrado el día=Paid on|Camión cobrado=Truck paid|Comisión del camión=Truck commission|Comisión puesta=Commission added
+Ver u ocultar los cobrados=Show or hide paid trucks|Ver solo estos=Show only these|todos los meses=all months|Todos los meses=All months|Avisos=Alerts|Ver todas las alertas ›=See all alerts ›|Sin fecha=No date|Sin factura=No invoice|Sin especificar=Not specified|No hay ninguno en este apartado=None in this section|Nada pendiente con este filtro=Nothing pending with this filter|Todo al día: no hay nada pendiente=All up to date: nothing pending|Camiones por origen=Trucks by supplier|Camiones por cliente=Trucks by customer
+con la fecha de carga pasada y sin marcar como servido=past the loading date and not marked as dispatched|con la carga encima y sin matrícula=loading soon and without plates
+Total pedidos=Total orders|Pend. servir=To dispatch|Pend. factura=Invoice missing|Pend. cobro=Payment due|Importe pend. cobrar=Amount due|Total cobrado=Total paid|Sin pedidos=No orders|Alb=DN|Fac=Inv|Pedido actualizado=Order updated
+Palets=Pallets|Palets libres=Free pallets|palets libres=free pallets|Sin contar todavía. Pulsa «Editar» y pon cuántos palets hay=Not counted yet. Press «Edit» and enter how many pallets there are|Suficiente=Enough|Stock bajo=Low stock|Stock crítico=Critical stock|Sin categoría=No category|Lote=Batch|Cad=Exp|Sin productos en stock=No products in stock|Coca-Cola Regular sin etiqueta=Coca-Cola Regular unlabelled|Coca-Cola Zero sin etiqueta=Coca-Cola Zero unlabelled|Coca-Cola Regular etiquetada=Coca-Cola Regular labelled|Coca-Cola Zero etiquetada=Coca-Cola Zero labelled
+No hay entradas previstas=No expected deliveries|Ha llegado=Arrived|Nueva entrada prevista=New expected delivery|Editar entrada prevista=Edit expected delivery|Llega el día=Arrives on|Se suman al stock=They will be added to stock|Entrada recibida=Delivery received|Introduce el número de palets=Enter the number of pallets|El nombre del producto es obligatorio=Product name is required|El nombre es obligatorio=Name is required|Ajuste manual=Manual adjustment|Stock actualizado=Stock updated
+Por cerrar=To close|Cerrado=Closed|Abierta=Open|Poner comisión=Add commission|Reabrir=Reopen|Cerrar semana=Close week|La semana todavía no ha terminado=The week has not finished yet|Esta semana ya está cerrada. Pulsa 🔄 para verla=This week is already closed. Press 🔄 to see it|¿Reabrir esta semana? Se borra el cierre guardado y podrás cerrarla otra vez=Reopen this week? The saved closing is deleted and you can close it again
+Urgente=Urgent|Stock bajo mínimo=Stock below minimum|Entradas que ya debían haber llegado=Deliveries that should have arrived|Todo al día este mes=All up to date this month|Sin movimientos en este período=No movements in this period|Cliente / Referencia=Customer / Reference|palets entrada=pallets in|palets salida=pallets out|palets=pallets|Balance=Balance
+Es de un pedido: se quita desde el pedido=Belongs to an order: remove it from the order|Contacto actualizado=Contact updated|Guardar contacto=Save contact|(no guardado)=(not saved)|NIF en pedido=Tax ID in order|Sin contactos=No contacts|ahora mismo=just now|No hay clientes nuevos para importar. Todos ya están en contactos=No new customers to import. All are already in contacts
+En tiempo real — clic para forzar refresco=Live — click to refresh|Reconectando=Reconnecting|PIN de edición=Editing PIN|PIN incorrecto=Wrong PIN|WhatsApp=WhatsApp|ETIQ=LABEL|
+Justificante de pago=Proof of payment|Justificantes de pago=Proofs of payment|Justificante=Proof|Añadir justificante=Add proof|Subir justificante=Upload proof|Justificante (opcional)=Proof of payment (optional)|Pedírselo al cliente=Request from customer|Copiar enlace=Copy link|Ver=View|Abrir=Open|Lo envió el cliente=Sent by the customer|Lo subimos nosotros=Uploaded by us|Todavía no hay ningún justificante=No proof of payment yet
+Con este enlace el cliente solo puede enviar el justificante de esta factura. No ve nada más=With this link the customer can only send the proof for this invoice. They see nothing else|Justificante recibido: confirma el cobro=Proof received: confirm the payment|con justificante recibido y sin marcar como cobrado=with proof received and not marked as paid
+Haz una foto, elige una captura o adjunta el PDF de la transferencia=Take a photo, choose a screenshot or attach the PDF of the transfer|Elegir archivo y enviar=Choose file and send|Enviando=Sending|Justificante enviado. ¡Gracias!=Proof sent. Thank you!|Ya se han enviado 5 justificantes para esta factura=5 proofs have already been sent for this invoice
+El PDF pesa demasiado (máximo 3 MB). Prueba con una foto o una captura=The PDF is too large (3 MB maximum). Try a photo or a screenshot|No se puede leer este archivo. Usa una foto, una captura o un PDF=This file cannot be read. Use a photo, a screenshot or a PDF
+No se ha podido guardar el archivo=The file could not be saved|El cobro se ha guardado, pero el justificante no=The payment was saved, but the proof was not|¿Eliminar este archivo=Delete this file|No se puede recuperar=It cannot be recovered|No se ha podido abrir=Could not open|TOTALES=TOTALS
+Con matrícula y sin factura=With plates, not invoiced|Colores: amarillo cobrado, naranja falta cobrar, verde con matrícula y sin factura=Colours: yellow paid, orange payment due, green with plates and not invoiced
+Archivo de la factura=Invoice file|Subir la factura=Upload the invoice|Todavía no se ha guardado la factura=The invoice has not been saved yet|Ver factura=View invoice|Guardar la factura=Save the invoice|Factura: foto o PDF (se queda guardada)=Invoice: photo or PDF (it stays saved)|El número se ha guardado, pero el archivo de la factura no=The number was saved, but the invoice file was not
+Se guardará con el camión. Escribe el número a mano=It will be saved with the truck. Type the number|Leyendo la factura=Reading the invoice|No se ve el número. Escríbelo a mano: el archivo se guarda igual=The number is not visible. Type it: the file is saved anyway|No se ha podido leer: el archivo se guarda igual. Escribe el número a mano=It could not be read: the file is saved anyway. Type the number
+Factura repetida=Duplicate invoice|Puede estar repetido=It may be a duplicate|Pedido eliminado=Order deleted|Su comisión entrará en la semana del día que se les ponga=Their commission will go into the week of the date you give them
+Quién ha cambiado qué=Who changed what|Pedido creado=Order created|Sin cambios apuntados todavía=No changes recorded yet|Abu o su hermano=Abu or brother|Incidencias=Issues|Enviar estos avisos por WhatsApp=Send these alerts by WhatsApp
+con etiqueta=labelled|sin etiqueta=unlabelled|camión=truck|camiones=trucks|cajas=cases|Cliente nuevo=New customer`;
+const _partir=s=>/^([^\p{L}\p{N}«¿¡"(—]*)([\s\S]*?)([\s:.?…]*)$/u.exec(s);
+const EN=new Map(EN_TXT.trim().split(/\||\n/).map(l=>{const i=l.indexOf('=');return[_partir(l.slice(0,i).trim())[2],_partir(l.slice(i+1).trim())[2]];}));
+const _c=n=>+n===1?'case':'cases',_t=n=>+n===1?'truck':'trucks',_d=n=>n==='1 día'?'1 day':n.replace('días','days');
+const EN_PAT=[
+  [/^(\d+) camion(?:es)?$/,(m,n)=>`${n} ${_t(n)}`],[/^1 camión$/,()=>'1 truck'],[/^(camión|camiones) (.+)$/s,(m,a,b)=>(a==='camión'?'truck ':'trucks ')+tr(b)],
+  [/^(\d+) cajas?$/,(m,n)=>`${n} ${_c(n)}`],[/^(\d+) cajas total$/,'$1 cases in total'],[/^Mín: (\d+) palets$/,'Min: $1 pallets'],[/^(-?\d+) palets libres$/,'$1 free pallets'],[/^En el almacén: (-?\d+)$/,'In the warehouse: $1'],[/^Reservado en pedidos: (\d+)$/,'Reserved for orders: $1'],[/^hay (-?\d+) palets libres y quedarán (\d+)$/,'$1 pallets free, $2 will be left'],[/^hay (-?\d+) palets libres y faltan (\d+)$/,'$1 pallets free, $2 short'],[/^Pedido (\d\d\/.+)$/,'Ordered $1'],[/^Ver factura \((\d+)\)$/,'View invoice ($1)'],[/^Leído: (.+)\. Compruébalo antes de guardar$/s,'Read: $1. Check it before saving'],[/^La factura (.+) ya está puesta en el camión de (.+) del (.+)$/,'Invoice $1 is already on the truck for $2 dated $3'],[/^Ya hay un camión de (.+) el (.+) con (.+) palets$/,'There is already a truck for $1 on $2 with $3 pallets'],[/^Esa matrícula ya está en el camión de (.+) del (.+)$/,'Those plates are already on the truck for $1 dated $2'],[/^En la factura pone (.+), pero aquí hay (.+)\. Revísalo$/,'The invoice says $1, but here it is $2. Check it'],[/^Ya pagado en la semana del (.+)$/,'Already paid in the week of $1'],[/^Camiones sin fecha: (\d+)$/,'Trucks without a date: $1'],[/^Archivo de factura guardado: (.+)$/s,'Invoice file saved: $1'],[/^Mínimo: (\d+)$/,'Minimum: $1'],[/^([+\d.,]+) palets$/,'$1 pallets'],[/^(\d+) previstas$/,'$1 expected'],[/^(\d+) más$/,'$1 more'],[/^Fra\. (.+)$/,'Inv. $1'],[/^(\d+) justificantes$/,'$1 proofs'],[/^Justificantes ya enviados: (\d+)$/,'Proofs already sent: $1'],[/^(Justificante recibido|Justificante guardado): (.+)$/s,(m,a,b)=>(a.endsWith('recibido')?'Proof received: ':'Proof saved: ')+b],
+  [/^palets (\d.+)$/,'pallets $1'],[/^(\d+) etiquetados$/,'$1 labelled'],[/^(.+): (\d+) camion(?:es)?$/,(m,a,n)=>`${tr(a)}: ${n} ${_t(n)}`],[/^(\d+) sin comisión$/,'$1 without commission'],
+  [/^Debía cargar hace (\d+ días?) y no consta como servido$/,(m,n)=>`Should have loaded ${_d(n)} ago and is not marked as dispatched`],[/^(.+) y falta la matrícula$/,(m,a)=>tr(a)+' and the plates are missing'],[/^Carga en (\d+ días?)$/,(m,n)=>'Loads in '+_d(n)],
+  [/^(.+) \(servido hace (\d+ días?)\)$/,(m,a,n)=>`${tr(a)} (dispatched ${_d(n)} ago)`],[/^Falta cobrar desde hace (\d+ días?)$/,(m,n)=>`Payment due for ${_d(n)}`],
+  [/^servidos hace más de (\d+) días y sin factura$/,'dispatched more than $1 days ago and not invoiced'],[/^sin cobrar desde hace más de (\d+) días$/,'unpaid for more than $1 days'],
+  [/^Nada pendiente en (.+)$/,'Nothing pending in $1'],[/^Mostrando (\d+) de (\d+) pedidos$/,'Showing $1 of $2 orders'],[/^comisión (.+)$/,'commission $1'],[/^(.+€)\/caja$/,'$1/case'],[/^carga (.+)$/,'loading $1'],
+  [/^Igual que su último camión: (.+)$/s,(m,a)=>'Same as their last truck: '+tr(a)],[/^Poner (.+)$/,'Set $1'],[/^Saldrán (\d+) camiones, todos con factura$/,'$1 trucks will be exported, all invoiced'],[/^Saldrán (\d+) camiones, (\d+) todavía sin factura$/,'$1 trucks will be exported, $2 not invoiced yet'],
+  [/^(.+€) es precio de camión (sin|con) etiqueta\. Un camión (sin|con) etiqueta va a (.+)$/,(m,a,b,c,d)=>`${a} is the price of ${b==='con'?'a labelled':'an unlabelled'} truck. ${c==='con'?'A labelled':'An unlabelled'} truck is ${d}`],
+  [/^(.+€) se aleja (.+€) del precio fijo (sin|con) etiqueta \((.+)\)$/,(m,a,b,c,d)=>`${a} is ${b} away from the fixed ${c==='con'?'labelled':'unlabelled'} price (${d})`],
+  [/^Semana del (.+) al (.+)$/,'Week from $1 to $2'],[/^Cerrada el (.+)$/,'Closed on $1'],[/^Algún camión ha cambiado después del cierre\. Ahora sumaría (.+€)\. Para actualizarla.*$/,'A truck has changed since the week was closed. It would now add up to $1. To update it, reopen the week and close it again'],
+  [/^¿Cerrar la semana del (.+) al (.+)$/,'Close the week from $1 to $2'],[/^Camiones sin comisión puesta: (\d+)$/,'Trucks without commission: $1'],[/^Camiones sin marcar como servidos: (\d+)$/,'Trucks not marked as dispatched: $1'],
+  [/^¿Han llegado (\d+) palets$/,'Have $1 pallets arrived'],[/^Solo hay (-?\d+) palets disponibles\. ¿Continuar$/,'Only $1 pallets available. Continue'],[/^Falta rellenar: (.+)$/,(m,a)=>'Please fill in: '+tr(a)],[/^(Entrada|Salida) — (.+)$/,(m,a,b)=>(a==='Entrada'?'Stock in':'Stock out')+' — '+tr(b)],
+  [/^(\d+) contactos?$/,(m,n)=>`${n} contact${n==='1'?'':'s'}`],[/^(\d+) pedido\(s\)$/,'$1 order(s)'],[/^(\d+) movimientos?$/,(m,n)=>`${n} movement${n==='1'?'':'s'}`],[/^¿Eliminar (\d+) movimientos?$/,'Delete $1 movement(s)'],[/^(\d+)([mhd])$/,'$1$2'],
+  [/^(Pedido actualizado|Nuevo pedido|Matrícula puesta|Camión servido|Factura puesta|Camión cobrado|Comisión puesta|Pedido eliminado|Stock actualizado|Nuevo producto|Entrada prevista|Entrada recibida|Contacto actualizado|Nuevo contacto|Total): (.+)$/s,(m,a,b)=>tr(a)+': '+tr(b)],
+  [/^(Entrada|Salida) de (.+): (\d+) palets(.*)$/,(m,a,b,n,z)=>`${a==='Entrada'?'Stock in':'Stock out'}, ${tr(b)}: ${n} pallets${z}`],[/^(.+) \((\d+)\)$/s,(m,a,n)=>`${tr(a)} (${n})`],
+  [/^Se importarán (\d+) cliente\(s\) nuevo\(s\) de pedidos\. ¿Continuar$/,'$1 new customer(s) will be imported from orders. Continue'],[/^Se han importado (\d+) contacto\(s\) desde pedidos$/,'$1 contact(s) imported from orders'],[/^(\d+) contactos? actualizados? con NIF\/dirección de sus pedidos$/,'$1 contact(s) updated with the tax ID/address from their orders']
+];
+let _trL=LANG;
+const enIngles=s=>{const a=_trL;_trL='en';try{return tr(s);}finally{_trL=a;}};
+function tr(s){
+  if(_trL!=='en'||!s||!/\p{L}/u.test(s))return s;
+  if(s.includes('\n')&&s.trim().includes('\n'))return s.split('\n').map(tr).join('\n');
+  const[,a,c,z]=_partir(s);
+  if(EN.has(c))return a+EN.get(c)+z;
+  for(const[re,f]of EN_PAT)if(re.test(c))return a+c.replace(re,f)+z;
+  if(c.includes(' · '))return a+c.split(' · ').map(tr).join(' · ')+z;
+  return s;
+}
+if(LANG==='en'){
+  document.documentElement.lang='en';
+  const fuera='textarea,script,style,datalist,.idioma-largo',ATR=['placeholder','title','aria-label'];
+  const nodo=n=>{
+    if(n.nodeType===3){if(n.parentElement?.closest(fuera))return;const v=tr(n.data);if(v!==n.data)n.data=v;return;}
+    if(n.nodeType!==1||n.matches('script,style,datalist'))return;
+    for(const k of ATR)if(n.hasAttribute(k)){const o=n.getAttribute(k),v=tr(o);if(v!==o)n.setAttribute(k,v);}
+    n.childNodes.forEach(nodo);
+  };
+  nodo(document.body);
+  new MutationObserver(l=>l.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(nodo);else nodo(m.target);})).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATR});
+  for(const k of['alert','confirm','prompt']){const f=window[k].bind(window);window[k]=(m,...r)=>f(tr(String(m)),...r);}
+}
+
 // Los datos (clientes incluidos) solo se cargan de la base de datos con el enlace completo
-let DB={pedidos:[],stock:[],movimientos:[],contactos:[]};
+let DB={pedidos:[],stock:[],movimientos:[],contactos:[],entradas:[],cierres:[],justificantes:[]};
 
 // ─── SUPABASE ────────────────────────────────────────────────────────────────
 const SB_URL='https://xdlktmtpgkyaynrpcjsc.supabase.co';
 const SB_KEY='sb_publishable_2UpCOdGTxGRu5gIOww13UQ_W2NwkkuW';
 // Proyecto de Supabase propio de esta app (planning-cocacola)
-const T_PED='pedidos_cocacola',T_STK='stock_cocacola',T_MOV='movimientos_cocacola',T_CON='contactos_cocacola',T_ACT='actividad_cocacola';
+const T_PED='pedidos_cocacola',T_STK='stock_cocacola',T_MOV='movimientos_cocacola',T_CON='contactos_cocacola',T_ACT='actividad_cocacola',T_ENT='entradas_cocacola',T_CIE='cierres_cocacola',T_AJU='ajustes_cocacola',T_JUS='justificantes_cocacola',T_CAM='cambios_cocacola';
 // Prefijo de localStorage para no mezclar ajustes con otras apps en el mismo dominio
 const LS='cc_';
 // ─── ACCESO POR ENLACE ───────────────────────────────────────────────────────
@@ -704,9 +988,9 @@ function mostrarAviso(msg){
   document.getElementById('login').style.display='flex';
   document.getElementById('login-msg').textContent=msg;
 }
-async function copiarEnlace(){
-  try{await navigator.clipboard.writeText(location.href);alert('✅ Enlace copiado');}
-  catch{prompt('Copia este enlace:',location.href);}
+async function copiarEnlace(url){
+  try{await navigator.clipboard.writeText(url);alert('✅ Enlace copiado');}
+  catch{prompt('Copia este enlace:',url);}
 }
 
 // ─── CONSULTAS ───────────────────────────────────────────────────────────────
@@ -718,14 +1002,14 @@ async function sbReq(ruta,method='GET',body){
     const txt=await r.text();
     let d=null;try{d=txt?JSON.parse(txt):null;}catch{}
     if(!r.ok)return{__error__:true,__msg__:d?.message||'Error '+r.status,__code__:d?.code||''};
-    if(method!=='GET'&&!ruta.startsWith(T_ACT)&&!ruta.startsWith('rpc/tiene_'))avisarCambio();
+    if(method!=='GET'&&!ruta.startsWith(T_ACT)&&!/^rpc\/(acceso|enlaces|pedir|ver|enviar)_/.test(ruta))avisarCambio();
     return d;
   }catch{return{__error__:true,__msg__:method==='GET'?'No hay conexión con la base de datos.':'Se ha cortado la conexión y no sabemos si llegó a guardarse. Pulsa 🔄 y compruébalo antes de repetir.'};}
 }
-async function sbGet(t){
+async function sbGet(t,cols=''){
   const filas=[];
   for(;;){ // Supabase entrega como máximo 1000 filas por consulta
-    const r=await sbReq(`${t}?order=id&limit=1000&offset=${filas.length}`);
+    const r=await sbReq(`${t}?order=id&limit=1000&offset=${filas.length}${cols}`);
     if(fallo(r)||!Array.isArray(r))return null;
     filas.push(...r);
     if(r.length<1000)return filas;
@@ -736,6 +1020,19 @@ async function sbInsert(t,obj){const{id,created_at,...d}=obj;const r=await sbReq
 async function sbUpdate(t,id,obj){const{id:_,created_at,...d}=obj;const r=await sbReq(`${t}?id=eq.${id}`,'PATCH',d);return fallo(r)?r:(r&&r[0])||NO_EXISTE;}
 async function sbDelete(t,id){return sbReq(`${t}?id=eq.${id}`,'DELETE');}
 async function sbRpc(f,args){return sbReq('rpc/'+f,'POST',args||{});}
+
+// Historial de un camión. Lo apunta la base de datos; el nombre es el del enlace con el que se entró.
+const QUIEN={todo:'Acceso completo',almacen:'Abu o su hermano',pedidos:'Francesc'};
+const CAMPOS={fecha_pedido:'Fecha del pedido',fecha_prevista:'Día de entrega',fecha_carga:'Día de carga',cliente:'Cliente',proveedor:'Proveedor',pal_regular:'Palets Regular',pal_zero:'Palets Zero',etiquetada:'Etiqueta',precio_caja:'Precio €/caja',comision:'Comisión €',matriculas:'Matrículas',factura:'Nº Factura',fecha_factura:'Fecha factura',albaran:'Nº Albarán',fecha_albaran:'Servido el día',cobro:'Fecha cobro',importe:'Importe (€)',notas:'Notas',incidencia:'Incidencias',documento:'Documento (proforma)',recoge_cliente:'Recoge cliente',nif:'NIF / CIF / VAT',dir_entrega:'Dirección de entrega',hora_recogida:'Hora de recogida',hora_entrega:'Hora de entrega',lineas:'Cajas por producto'};
+async function verCambios(){
+  const id=_editPedId,el=document.getElementById('cam-lista');if(!id)return;
+  el.textContent='Cargando...';
+  const r=await sbReq(`${T_CAM}?pedido_id=eq.${id}&order=id.desc&limit=100`);
+  if(_editPedId!==id)return;
+  if(fallo(r)){el.textContent=r.__msg__;return;}
+  const alta=r.find(c=>c.accion==='alta')?.created_at,v=x=>x===''||x===0||x==null?'—':fd(String(x)==='si'?'sí':String(x));
+  el.innerHTML=r.filter(c=>c.accion==='alta'||c.created_at!==alta).map(c=>`<div class="cam"><small>${new Date(c.created_at).toLocaleString(LOC,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})} · <b>${QUIEN[c.quien]||esc(c.quien)}</b></small>${c.accion==='alta'?'<div>Pedido creado</div>':Object.entries(c.datos).filter(([k])=>CAMPOS[k]).map(([k,[a,b]])=>`<div><span>${CAMPOS[k]}</span>${k==='lineas'?'':`: <span translate="no">${v(a)} → ${v(b)}</span>`}</div>`).join('')}</div>`).join('')||'<div class="empty" style="padding:10px">Sin cambios apuntados todavía</div>';
+}
 
 // Añade o sustituye una fila (el tiempo real puede haberla traído antes)
 function ponFila(lista,r){const i=lista.findIndex(x=>x.id===r.id);if(i>=0)lista[i]=r;else lista.push(r);}
@@ -757,33 +1054,36 @@ function hideLoading(){const el=document.getElementById('sb-bar');if(el)el.style
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
 async function init(){
-  document.getElementById('topdate').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('topdate').textContent=new Date().toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('idioma-btn').innerHTML=LANG==='en'?'🇪🇸<span class="idioma-largo"> Español</span>':'🇬🇧<span class="idioma-largo"> English</span>';
+  if(_cliJ){await paginaCliente();return;}
   leerClave();
   if(!_clave){mostrarAviso('Abre la app con el enlace completo que te han pasado. A esta dirección le falta la parte final.');return;}
   await arrancar();
 }
 async function arrancar(){
   showLoading('Cargando...');
-  const ok=await sbRpc('tiene_enlace_cocacola');
+  const ok=await sbRpc('acceso_cocacola');
   hideLoading();
   if(fallo(ok)){mostrarAviso(ok.__code__==='PGRST202'?'Falta preparar la base de datos: ejecuta supabase-cocacola.sql en Supabase.':ok.__msg__);return;}
-  if(ok!==true){mostrarAviso('Este enlace ya no es válido. Pide el enlace nuevo.');return;}
+  if(!ok||!ROLES[ok.rol]){mostrarAviso('Este enlace ya no es válido. Pide el enlace nuevo.');return;}
   document.getElementById('login').style.display='none';
+  _rol=ok.rol;document.body.dataset.rol=_rol;_rtTopic='realtime:cc-'+ok.canal;
   await refreshData(true);
   initRealtime(); // Conexión tiempo real — todos ven los cambios al instante
   if(!window._activityPolling){window._activityPolling=true;setInterval(_pollActivity,60000);}
 }
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');} // fecha local, no UTC
+function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');} // fecha local, no UTC
 function fd(d){if(!d)return '';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?m[3]+'/'+m[2]+'/'+m[1]:esc(d);}
-function closeModal(){['pedov','stkov','movov','conov','setov','iaov','waov'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}
+function closeModal(){['pedov','stkov','movov','conov','setov','iaov','waov','rapov','xlov','entov','jusov'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}
 // Cerrar un formulario a mano: si hay algo escrito sin guardar, pregunta antes
 let _foto='';
-const FORMS=['pedov','stkov','movov','conov'];
+const FORMS=['pedov','stkov','movov','conov','rapov','entov'];
 function fotoForm(){
   const id=FORMS.find(x=>document.getElementById(x).style.display!=='none');
-  return id?id+JSON.stringify([...document.getElementById(id).querySelectorAll('input,select,textarea')].map(e=>e.value)):'';
+  return id?id+JSON.stringify([...document.getElementById(id).querySelectorAll('input,select,textarea')].map(e=>e.type==='checkbox'?e.checked:e.value)):'';
 }
 function cerrar(){
   if(_ocupado)return;
@@ -802,14 +1102,16 @@ function showPage(n){
   document.getElementById('bn-'+n).classList.add('on');
   if(n==='alertas')rAlertas();
   if(n==='historial')rHistorial();
+  if(n==='comisiones')rComisiones();
 }
 
 // ─── PROCESO (5 pasos) ────────────────────────────────────────────────────────
 function getProceso(p){
-  if((p.cobro||'').trim()) return {step:5,label:'✅ Cobrado',cls:'5'};
-  if((p.factura||'').trim()) return {step:4,label:'🧾 Pend. Cobro',cls:'4'};
-  if((p.albaran||'').trim()) return {step:3,label:'📦 Pend. Factura',cls:'3'};
-  if((p.fecha_prevista||'').trim()) return {step:2,label:'⏳ Pend. Servir',cls:'2'};
+  const g=grupoDe(p); // el mismo criterio que ordena el planning
+  if(g===5) return {step:5,label:'✅ Cobrado',cls:'5'};
+  if(g===4) return {step:4,label:'🧾 Pend. Cobro',cls:'4'};
+  if(g===3) return {step:3,label:'📦 Pend. Factura',cls:'3'};
+  if(diaPlanning(p)) return {step:2,label:'⏳ Pend. Servir',cls:'2'};
   return {step:1,label:'📋 Pedido',cls:'1'};
 }
 
@@ -957,7 +1259,10 @@ let sortP={f:'fecha_pedido',d:1};
 function rPedidos(){
   const q=(document.getElementById('sp').value||'').toLowerCase();
   const flt=document.getElementById('fp').value;
-  let rows=DB.pedidos.filter(p=>{
+  const mes=filtroMes('pd-mes'),lista=DB.pedidos.filter(p=>!mes||mesDe(p)===mes);
+  document.getElementById('pd-todos').classList.toggle('p',!mes);
+  document.getElementById('page-pedidos').classList.toggle('vacio',!lista.length);
+  let rows=lista.filter(p=>{
     const proc=getProceso(p);
     if(flt&&String(proc.step)!==flt)return false;
     if(!q)return true;
@@ -969,15 +1274,15 @@ function rPedidos(){
     return av<bv?-sortP.d:av>bv?sortP.d:0;
   });
 
-  const tot=DB.pedidos.length;
-  const s1=DB.pedidos.filter(p=>getProceso(p).step===1).length;
-  const s2=DB.pedidos.filter(p=>getProceso(p).step===2).length;
-  const s3=DB.pedidos.filter(p=>getProceso(p).step===3).length;
-  const s4=DB.pedidos.filter(p=>getProceso(p).step===4).length;
-  const s5=DB.pedidos.filter(p=>getProceso(p).step===5).length;
-  const fmtEur=v=>(v||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'€';
-  const impPendCobro=DB.pedidos.filter(p=>getProceso(p).step===4).reduce((a,p)=>a+(parseFloat(p.importe)||0),0);
-  const impCobrado=DB.pedidos.filter(p=>getProceso(p).step===5).reduce((a,p)=>a+(parseFloat(p.importe)||0),0);
+  const tot=lista.length;
+  const s1=lista.filter(p=>getProceso(p).step===1).length;
+  const s2=lista.filter(p=>getProceso(p).step===2).length;
+  const s3=lista.filter(p=>getProceso(p).step===3).length;
+  const s4=lista.filter(p=>getProceso(p).step===4).length;
+  const s5=lista.filter(p=>getProceso(p).step===5).length;
+  const fmtEur=v=>(v||0).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+'€';
+  const impPendCobro=lista.filter(p=>getProceso(p).step===4).reduce((a,p)=>a+(parseFloat(p.importe)||0),0);
+  const impCobrado=lista.filter(p=>getProceso(p).step===5).reduce((a,p)=>a+(parseFloat(p.importe)||0),0);
   document.getElementById('mped').innerHTML=`
     <div class="mc"><div class="mc-l">Total pedidos</div><div class="mc-v" style="color:var(--pri)">${tot}</div></div>
     <div class="mc"><div class="mc-l">📋 Nuevo pedido</div><div class="mc-v" style="color:var(--wn-txt)">${s1}</div></div>
@@ -1000,8 +1305,8 @@ function rPedidos(){
       <td>${pedidoCell(p)}</td>
       <td style="text-align:center;font-weight:600">${tc||'—'}</td>
       <td>${esc(p.albaran||'—')}</td>
-      <td>${esc(p.factura||'—')}</td>
-      <td>${p.cobro?`<span style="background:var(--ok-bg);color:var(--ok-txt);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600">✅ ${fd(p.cobro)}</span>`:'—'}</td>
+      <td>${esc(p.factura||'—')}<div>${chipFac(p)}</div></td>
+      <td>${chipJust(p)}${p.cobro?`<span style="background:var(--ok-bg);color:var(--ok-txt);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600">✅ ${fd(p.cobro)}</span>`:'—'}</td>
       <td style="display:flex;gap:4px;white-space:nowrap">
         <button class="btn sm wa" onclick="sendWA(${p.id})" title="WhatsApp">💬</button>
         <button class="btn sm" onclick="openPedido(${p.id})">✏️</button>
@@ -1040,6 +1345,7 @@ function rPedidos(){
         ${p.fecha_pedido?'📅 '+fd(p.fecha_pedido):''}
         ${p.fecha_prevista?' · ⏳ '+fd(p.fecha_prevista):''}
       </div>
+      ${chipFac(p)}${chipJust(p)}
       ${p.albaran?`<div class="vcard-row">📄 Alb: <strong>${esc(p.albaran)}</strong>${p.factura?' · 🧾 Fac: <strong>'+esc(p.factura)+'</strong>':''}</div>`:''}
       <div class="vcard-footer">
         <span style="background:${sbg};color:${stxt};padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">${proc.label}</span>
@@ -1048,14 +1354,16 @@ function rPedidos(){
     </div>`;
   }).join(''):'<div class="empty">Sin pedidos</div>';
 
-  document.getElementById('prcount').textContent=`Mostrando ${rows.length} de ${DB.pedidos.length} pedidos`;
+  document.getElementById('prcount').textContent=`Mostrando ${rows.length} de ${lista.length} pedidos`;
   rPlanning(); // rPedidos se llama en cada cambio de pedidos, así el planning también se mantiene al día
 }
 
 // ─── PLANNING DE CAMIONES ────────────────────────────────────────────────────
 // Un pedido = un camión. El día del planning es la entrega prevista o, si no hay, la carga.
-// Sin ninguna de las dos, el camión sale en «Sin día asignado» en todos los meses.
 function diaPlanning(p){return p.fecha_prevista||p.fecha_carga||'';}
+// El mismo color que lleva el camión en la hoja de Excel
+function colorHoja(p){return lleno(p.cobro)?'am':lleno(p.factura)?'na':lleno(p.matriculas)?'ve':'';}
+function fechaHoja(p){const c=colorHoja(p),d=fd(diaPlanning(p))||'Pedido '+fd(diaPedido(p));return c?`<span class="h-${c}">${d}</span>`:`<span>${d}</span>`;}
 function camionProducto(p){
   const r=parseInt(p.pal_regular)||0,z=parseInt(p.pal_zero)||0;
   const etiq=p.etiquetada==='si'?`<span style="background:#1f1414;color:#fff;padding:0 5px;border-radius:4px;font-size:10px;margin-right:4px">ETIQ</span>`:'';
@@ -1064,101 +1372,664 @@ function camionProducto(p){
   return ls.length?etiq+ls.map(l=>esc(l.producto)).join(' + '):'—';
 }
 
+// ─── PRIORIDADES ─────────────────────────────────────────────────────────────
+// Los pendientes van arriba y los cobrados, abajo. Con un mes elegido solo sale ese mes; con «Todos», todo.
+const GRUPOS={
+  1:{tit:'🔴 Por servir · sin matrícula',cor:'Sin matrícula'},
+  2:{tit:'🟠 Por servir · con matrícula',cor:'Por servir'},
+  3:{tit:'📦 Servidos · falta la factura',cor:'Falta factura'},
+  4:{tit:'🧾 Facturados · falta cobrar',cor:'Por cobrar'}
+};
+const lleno=v=>!!(v||'').trim();
+// Servido: marcado como servido o, si ya hay factura o cobro, con la fecha de carga pasada (hay clientes que pagan antes de cargar)
+function servido(p){
+  const f=lleno(p.factura),c=lleno(p.cobro);
+  return lleno(p.albaran)||lleno(p.fecha_albaran)||((f||c)&&lleno(p.fecha_carga)&&p.fecha_carga<=today())||(f&&c&&!diaPlanning(p));
+}
+function grupoDe(p){
+  if(!servido(p))return lleno(p.matriculas)?2:1;
+  if(!lleno(p.factura))return 3;
+  return lleno(p.cobro)?5:4;
+}
+function diasDesde(d){return /^\d{4}-\d\d-\d\d$/.test(d||'')?Math.round((Date.parse(today())-Date.parse(d))/864e5):null;}
+const nDias=n=>n===1?'1 día':n+' días';
+const DIAS_COBRO=7; // a partir de aquí el cobro pendiente se marca como urgente
+// Qué falta en un camión: {txt,urg} o null si no hay nada que avisar todavía
+function avisoDe(p){
+  const g=grupoDe(p);
+  if(g===5)return null;
+  if(g<=2){
+    const n=diasDesde(p.fecha_carga||p.fecha_prevista);
+    if(n===null)return{txt:'Falta la fecha de carga',urg:false};
+    if(n>0)return{txt:`Debía cargar hace ${nDias(n)} y no consta como servido`,urg:true};
+    const cuando=n===0?'Carga hoy':n===-1?'Carga mañana':`Carga en ${-n} días`;
+    if(g===1&&n>=-2)return{txt:cuando+' y falta la matrícula',urg:true};
+    return n===0?{txt:cuando,urg:false}:null;
+  }
+  if(g===3){
+    const n=diasDesde(p.fecha_albaran||p.fecha_carga);
+    return{txt:(lleno(p.cobro)?'Cobrado, pero falta la factura':'Falta la factura')+(n>0?` (servido hace ${nDias(n)})`:''),urg:n>DIAS_COBRO};
+  }
+  const n=diasDesde(p.fecha_factura||p.fecha_albaran||p.fecha_carga);
+  if(_rol!=='almacen'&&justDe(p.id).length)return{txt:'Justificante recibido: confirma el cobro',urg:true};
+  return{txt:'Falta cobrar'+(n>0?` desde hace ${nDias(n)}`:''),urg:n>DIAS_COBRO};
+}
+function avisoHTML(p){const a=avisoDe(p);return a?`<div class="aviso${a.urg?' urg':''}">${a.urg?'⚠️ ':''}${esc(a.txt)}</div>`:'';}
+// Botón del siguiente paso de cada camión
+function botonPaso(p){
+  const g=grupoDe(p),b=(tipo,txt,c='')=>!puede(tipo)?'':`<button class="btn sm paso ${c}" onclick="rapido(${p.id},'${tipo}')">${txt}</button>`;
+  if(g===1)return b('matricula','🔢 Matrícula')+b('servido','🚚 Servido','ok');
+  if(g===2)return b('servido','🚚 Servido','ok');
+  if(g===3)return b('factura','🧾 Factura','ok')+(lleno(p.cobro)?'':b('cobro','✅ Cobrado'));
+  return g===4?b('cobro','✅ Cobrado','ok'):'';
+}
+
+// ─── CAMBIO RÁPIDO ───────────────────────────────────────────────────────────
+// Guarda solo los campos del paso, sin abrir el formulario entero
+const PASOS={
+  matricula:{tit:'🔢 Matrícula',campos:[['matriculas','Matrículas (tractora - remolque)','text'],['fecha_carga','Fecha de carga','date']],log:'Matrícula puesta'},
+  servido:{tit:'🚚 Marcar como servido',campos:[['fecha_albaran','Servido el día','date',true],['matriculas','Matrículas (si las tienes)','text']],obl:'fecha_albaran',log:'Camión servido'},
+  factura:{tit:'🧾 Poner la factura',campos:[['factura','Nº de factura','text'],['fecha_factura','Fecha de la factura','date',true]],obl:'factura',log:'Factura puesta'},
+  cobro:{tit:'✅ Marcar como cobrado',campos:[['cobro','Cobrado el día','date',true]],obl:'cobro',log:'Camión cobrado'},
+  comision:{tit:'💶 Comisión del camión',campos:[['comision','Comisión €','number']],obl:'comision',log:'Comisión puesta'}
+};
+let _rap=null;
+const camposDe=tipo=>PASOS[tipo].campos.filter(([k])=>_rol!=='almacen'||k!=='matriculas'); // el almacén no cambia matrículas
+function rapido(id,tipo){
+  const p=DB.pedidos.find(x=>x.id===id);if(!p)return;
+  const t=PASOS[tipo];_rap={id,tipo};
+  document.getElementById('raptit').textContent=t.tit;
+  document.getElementById('rapinfo').innerHTML=`<strong>${esc(p.cliente||'—')}</strong> · ${camionProducto(p)}${diaPlanning(p)?' · '+fd(diaPlanning(p)):''}`;
+  document.getElementById('rapcampos').innerHTML=camposDe(tipo).map(([k,l,tp,hoy])=>`<div class="fl fgf"><label for="r-${k}">${l}</label><input type="${tp}"${tp==='number'?' step="any" min="0" inputmode="decimal"':''} id="r-${k}" value="${esc(p[k]||(hoy?today():''))}"${k==='matriculas'?' style="text-transform:uppercase"':''} onkeydown="if(event.key==='Enter')saveRapido()"></div>`).join('');
+  if(tipo==='cobro')document.getElementById('rapcampos').insertAdjacentHTML('beforeend',`<div class="fl fgf"><label for="r-just">Justificante (opcional)</label><input type="file" id="r-just" accept="image/*,application/pdf"></div>`);
+  if(tipo==='factura')document.getElementById('rapcampos').insertAdjacentHTML('afterbegin',`<div class="fl fgf"><label for="r-fac">📄 Factura: foto o PDF (se queda guardada)</label><input type="file" id="r-fac" accept="image/*,application/pdf" onchange="leerParaCamion(this)"><div id="r-ia" role="status" style="font-size:12px"></div></div>`);
+  document.getElementById('rapov').style.display='flex';
+  _foto=fotoForm();
+  document.getElementById('r-'+t.campos[0][0]).focus();
+}
+async function saveRapido(){
+  if(!_rap)return;
+  const{id,tipo}=_rap,t=PASOS[tipo],obj={};
+  camposDe(tipo).forEach(([k])=>{const v=document.getElementById('r-'+k).value.trim();obj[k]=k==='matriculas'?v.toUpperCase():v;});
+  const falta=t.obl||(obj.matriculas?'':'matriculas');
+  if(falta&&!obj[falta]){alert('Falta rellenar: '+t.campos.find(c=>c[0]===falta)[1]);document.getElementById('r-'+falta).focus();return;}
+  const jf=document.getElementById('r-just')?.files[0],ff=document.getElementById('r-fac')?.files[0],ped=DB.pedidos.find(x=>x.id===id);
+  const fr=obj.factura?facturaRepetida(id,obj.factura,ped?.proveedor||''):'';
+  if(fr){alert('❌ Factura repetida.\n'+fr);return;}
+  const cr=obj.matriculas&&ped?camionRepetido(id,{...ped,...obj}):'';
+  if(cr&&!confirm('⚠️ Puede estar repetido.\n'+cr+'\n¿Guardar de todos modos?'))return;
+  if(tipo==='comision')obj.comision=parseFloat(obj.comision)||0;
+  await unaVez('Guardando...',async()=>{
+    const r=_rol==='almacen'?await sbRpc('factura_almacen_cocacola',{p_id:id,p_datos:obj}):await sbUpdate(T_PED,id,obj);
+    if(fallo(r)){alert('❌ No se ha podido guardar.\n'+r.__msg__);return;}
+    ponFila(DB.pedidos,r);
+    const ej=jf?await guardarJust(id,jf):'',ef=ff?await guardarJust(id,ff,'factura'):'';
+    if(tipo==='servido'||tipo==='factura')await recargarStock();
+    closeModal();rPedidos();rStock();rAlertas();rComisiones();_autoRefreshHistorial();
+    if(ej)alert('⚠️ El cobro se ha guardado, pero el justificante no.\n'+ej);
+    if(ef)alert('⚠️ El número se ha guardado, pero el archivo de la factura no.\n'+ef);
+    logActividad('pedido',`${t.log}: ${r.cliente}`);
+  });
+}
+
+// Lee con IA la factura elegida y rellena número y fecha. Si no puede, el archivo se guarda igual.
+async function leerParaCamion(el){
+  const f=el.files[0],st=document.getElementById('r-ia'),rap=_rap,pon=t=>{if(_rap===rap&&el.files[0]===f)st.textContent=t;};
+  if(!f){st.textContent='';return;}
+  if(!getGeminiKey()||esPDF(f)){pon('📎 Se guardará con el camión. Escribe el número a mano.');return;}
+  pon('🔍 Leyendo la factura...');
+  try{
+    const d=await iaLeer(f,'Lee esta factura. Devuelve solo un objeto JSON con este formato: {"numero":"","fecha":""}. "numero" es el número de la factura, copiado tal cual. "fecha" es la fecha de la factura en formato YYYY-MM-DD. Si un dato no se ve claro, déjalo vacío. No te inventes nada.');
+    if(_rap!==rap||el.files[0]!==f)return;
+    const num=String(d.numero||'').trim().slice(0,40),fec=/^20\d\d-\d\d-\d\d$/.test(d.fecha||'')&&!isNaN(Date.parse(d.fecha))?d.fecha:'',i=document.getElementById('r-factura'),j=document.getElementById('r-fecha_factura');
+    const otro=num&&i.value.trim()&&_junto(i.value)!==_junto(num)?i.value.trim():'';
+    if(num&&!i.value)i.value=num;
+    if(fec&&(!j.value||j.value===today()))j.value=fec;
+    pon(otro?`⚠️ En la factura pone ${num}, pero aquí hay ${otro}. Revísalo.`:num?`✅ Leído: ${num}${fec?' · '+fd(fec):''}. Compruébalo antes de guardar.`:'⚠️ No se ve el número. Escríbelo a mano: el archivo se guarda igual.');
+  }catch(e){pon('⚠️ No se ha podido leer: el archivo se guarda igual. Escribe el número a mano.');}
+}
+
+let _plGrupo=0,_verCobrados=false;
+function filtrarGrupo(g){
+  if(g===5)_verCobrados=!_verCobrados;else{_plGrupo=_plGrupo===g?0:g;}
+  rPlanning();
+  if(g===5&&_verCobrados)[...document.querySelectorAll('.grupo-5')].find(e=>e.offsetParent)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function verTodos(){document.getElementById('pl-mes').value='';rPlanning();}
+
 function rPlanning(){
-  const mesEl=document.getElementById('pl-mes');if(!mesEl)return;
-  if(mesEl.dataset.init!=='1'){mesEl.value=today().slice(0,7);mesEl.dataset.init='1';}
-  const mes=mesEl.value;
-  const q=(document.getElementById('pl-q').value||'').toLowerCase();
+  const mes=filtroMes('pl-mes');
+  document.getElementById('page-planning').classList.toggle('vacio',!DB.pedidos.some(p=>!mes||mesDe(p)===mes));
+  const q=(document.getElementById('pl-q').value||'').trim().toLowerCase();
   const provSel=document.getElementById('pl-prov');
   const fprov=provSel.value;
-  const provs=[...new Set(DB.pedidos.map(p=>(p.proveedor||'').trim()).filter(Boolean))].sort();
+  const provs=proveedoresUsados();
   provSel.innerHTML='<option value="">Todos los orígenes</option>'+provs.map(v=>`<option value="${esc(v)}"${v===fprov?' selected':''}>${esc(v)}</option>`).join('');
 
-  const visibles=DB.pedidos.filter(p=>{
-    if(mes&&diaPlanning(p)&&!diaPlanning(p).startsWith(mes))return false;
+  const base=DB.pedidos.filter(p=>{
     if(fprov&&(p.proveedor||'').trim()!==fprov)return false;
-    if(!q)return true;
-    return[p.cliente,p.proveedor,p.matriculas,p.factura,p.documento,p.albaran,p.notas,p.incidencia,genId(p)].some(v=>(v||'').toLowerCase().includes(q));
-  }).sort((a,b)=>{const da=diaPlanning(a),db2=diaPlanning(b);return da<db2?-1:da>db2?1:a.id-b.id;});
-  const rows=visibles.filter(diaPlanning),sinDia=visibles.filter(p=>!diaPlanning(p)); // los totales son solo de los que tienen día
+    return !q||[p.cliente,p.proveedor,p.matriculas,p.factura,p.documento,p.albaran,p.notas,p.incidencia,genId(p)].some(v=>(v||'').toLowerCase().includes(q));
+  }).sort((a,b)=>(diaPlanning(a)||'9999').localeCompare(diaPlanning(b)||'9999')||a.id-b.id);
+  const delMes=base.filter(p=>!mes||mesDe(p)===mes),vistos=delMes;
+  const porGrupo={1:[],2:[],3:[],4:[],5:[]};
+  vistos.forEach(p=>porGrupo[grupoDe(p)].push(p));
+  const cobrados=porGrupo[5].slice().reverse();
+  document.getElementById('pl-todos').classList.toggle('p',!mes);
+  const verCob=_verCobrados||!!q;
+  const nomMes=mes?new Date(mes+'-15').toLocaleDateString(LOC,{month:'long',year:'numeric'}):'todos los meses';
 
-  const eur=v=>(v||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-  const totCom=rows.reduce((s,p)=>s+(parseFloat(p.comision)||0),0);
-  const totR=rows.reduce((s,p)=>s+(parseInt(p.pal_regular)||0),0);
-  const totZ=rows.reduce((s,p)=>s+(parseInt(p.pal_zero)||0),0);
-  const nEtiq=rows.filter(p=>p.etiquetada==='si').length;
-  const nCob=rows.filter(p=>p.cobro).length;
-  document.getElementById('mplan').innerHTML=`
-    <div class="mc"><div class="mc-l">🚛 Camiones</div><div class="mc-v" style="color:var(--pri)">${rows.length}</div></div>
-    <div class="mc"><div class="mc-l">Palets Regular</div><div class="mc-v">${totR}</div></div>
-    <div class="mc"><div class="mc-l">Palets Zero</div><div class="mc-v">${totZ}</div></div>
-    <div class="mc"><div class="mc-l">Etiquetados</div><div class="mc-v">${nEtiq}</div></div>
-    <div class="mc"><div class="mc-l">✅ Cobrados</div><div class="mc-v" style="color:var(--ok-txt)">${nCob}/${rows.length}</div></div>
-    <div class="mc"><div class="mc-l">💶 Comisión</div><div class="mc-v" style="color:var(--ok-txt);font-size:18px">${eur(totCom)}</div></div>`;
+  const eur=v=>(v||0).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  const sum=k=>delMes.reduce((s,p)=>s+(parseFloat(p[k])||0),0);
+  const tar=(g,n,col)=>`<button class="mc mc-btn${_plGrupo===g||(g===5&&verCob)?' on':''}" onclick="filtrarGrupo(${g})" title="${g===5?'Ver u ocultar los cobrados':'Ver solo estos'}"><div class="mc-l">${g===5?'✅ Cobrados':GRUPOS[g].cor}</div><div class="mc-v" style="color:var(--${n&&g!==5?col:'ok'}-txt)">${n}</div></button>`;
+  document.getElementById('mplan').innerHTML=tar(1,porGrupo[1].length,'al')+tar(2,porGrupo[2].length,'wn')+tar(3,porGrupo[3].length,'wn')+tar(4,porGrupo[4].length,'mv')+tar(5,cobrados.length,'ok')
+    +`<div class="mc no-alm"><div class="mc-l">💶 Comisión</div><div class="mc-v" style="color:var(--ok-txt);font-size:18px">${eur(sum('comision'))}</div></div>`;
+  document.getElementById('pltot').textContent=`${nomMes[0].toUpperCase()+nomMes.slice(1)}: ${delMes.length} camiones · palets ${sum('pal_regular')} Regular + ${sum('pal_zero')} Zero · ${delMes.filter(p=>p.etiquetada==='si').length} etiquetados`;
 
+  // Avisos: solo lo urgente, en una línea por tipo
+  const urg=mes!==esteMes()?[]:vistos.filter(p=>leToca(p)&&avisoDe(p)?.urg),nu=f=>urg.filter(f).length;
+  const tarde=p=>grupoDe(p)<=2&&diasDesde(p.fecha_carga||p.fecha_prevista)>0;
+  const lin=[
+    [nu(tarde),'con la fecha de carga pasada y sin marcar como servido'],
+    [nu(p=>grupoDe(p)===1&&!tarde(p)),'con la carga encima y sin matrícula'],
+    [nu(p=>grupoDe(p)===3),`servidos hace más de ${DIAS_COBRO} días y sin factura`],
+    [nu(p=>grupoDe(p)===4&&justDe(p.id).length),'con justificante recibido y sin marcar como cobrado'],
+    [nu(p=>grupoDe(p)===4&&!justDe(p.id).length),`sin cobrar desde hace más de ${DIAS_COBRO} días`]
+  ].filter(x=>x[0]);
+  document.getElementById('plavisos').innerHTML=lin.length?`<button class="avisos" onclick="showPage('alertas')"><strong>⚠️ Avisos · ${esc(nomMes)}</strong>${lin.map(([n,t])=>`<span><b>${n}</b> ${n===1?'camión':'camiones'} ${t}</span>`).join('')}<em>Ver todas las alertas ›</em></button>`:'';
+
+  const precio=p=>p.precio_caja?parseFloat(p.precio_caja).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:3})+' €':'';
   const fila=p=>{
     const proc=getProceso(p);
-    const inc=p.incidencia?` <span title="${esc(p.incidencia)}" style="cursor:help">⚠️</span>`:'';
-    return `<tr${p.incidencia?' style="background:var(--al-bg)"':''}>
-      <td style="white-space:nowrap;font-weight:600">${fd(diaPlanning(p))||'—'}</td>
+    const inc=p.incidencia?`<div class="aviso">📝 ${esc(p.incidencia)}</div>`:'';
+    return `<tr>
+      <td style="white-space:nowrap;font-weight:600">${fechaHoja(p)}</td>
+      <td style="font-weight:500">${esc(p.cliente||'—')}<div style="font-size:11px;font-weight:400;color:var(--txt2)">${esc(p.proveedor||'')}</div>${inc}</td>
+      <td style="white-space:nowrap">${camionProducto(p)}</td>
+      <td><span class="pbdg pbdg-${proc.cls}">${proc.label}</span>${avisoHTML(p)}</td>
+      <td><div class="pasos">${botonPaso(p)||(p.cobro?`<span style="color:var(--ok-txt);font-weight:600">${fd(p.cobro)}</span>`:'')}</div></td>
+      <td style="font-size:11px;white-space:nowrap">${esc(p.matriculas||'—')}${p.recoge_cliente==='si'?'<div style="color:var(--wn-txt);font-weight:600">RECOGE CLIENTE</div>':''}</td>
+      <td style="font-size:12px">${esc(p.factura||'—')}${p.documento?`<div style="font-size:11px;color:var(--txt2)">${esc(p.documento)}</div>`:''}<div>${chipFac(p)}</div><div>${chipJust(p)}</div></td>
       <td style="white-space:nowrap">${fd(p.fecha_carga)||'—'}</td>
       <td style="white-space:nowrap;color:var(--txt2)">${fd(p.fecha_pedido)||'—'}</td>
-      <td style="font-size:12px">${esc(p.proveedor||'—')}</td>
-      <td style="font-weight:500">${esc(p.cliente||'—')}${inc}</td>
-      <td style="white-space:nowrap">${camionProducto(p)}</td>
-      <td style="font-size:12px">${p.recoge_cliente==='si'?'<span style="color:var(--wn-txt);font-weight:600">RECOGE CLIENTE</span>':''}${p.documento?(p.recoge_cliente==='si'?'<br>':'')+esc(p.documento):(p.recoge_cliente==='si'?'':'—')}</td>
-      <td style="font-size:12px">${esc(p.factura||'—')}</td>
-      <td style="white-space:nowrap">${p.cobro?`<span style="color:var(--ok-txt);font-weight:600">${fd(p.cobro)}</span>`:proc.step===4?`<button class="btn sm ok" onclick="markCobrado(${p.id})" title="Marcar como cobrado hoy">✅ Cobrar</button>`:'—'}</td>
-      <td style="font-size:11px;white-space:nowrap">${esc(p.matriculas||'—')}</td>
-      <td style="text-align:right;white-space:nowrap">${p.precio_caja?parseFloat(p.precio_caja).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3})+' €':'—'}</td>
-      <td style="text-align:right;white-space:nowrap">${p.comision?eur(parseFloat(p.comision)):'—'}</td>
-      <td><span class="pbdg pbdg-${proc.cls}">${proc.label}</span></td>
+      <td style="text-align:right;white-space:nowrap">${precio(p)||'—'}</td>
+      <td class="no-alm" style="text-align:right;white-space:nowrap">${p.comision?eur(parseFloat(p.comision)):'—'}</td>
       <td style="white-space:nowrap">
         <button class="btn sm wa" onclick="sendWA(${p.id})" title="WhatsApp">💬</button>
-        <button class="btn sm" onclick="openPedido(${p.id})" title="Editar">✏️</button>
-        <button class="btn sm" onclick="duplicarPedido(${p.id})" title="Duplicar camión">📋</button>
+        <button class="btn sm no-alm" onclick="openPedido(${p.id})" title="Editar">✏️</button>
+        <button class="btn sm no-alm" onclick="duplicarPedido(${p.id})" title="Duplicar camión">📋</button>
       </td>
     </tr>`;
   };
-  document.getElementById('pltbody').innerHTML=(rows.map(fila).join('')||`<tr><td colspan="14" class="empty">Sin camiones en este mes</td></tr>`)
-    +(sinDia.length?`<tr><td colspan="14" style="background:var(--wn-bg);color:var(--wn-txt);font-weight:600">⏳ Sin día asignado (${sinDia.length}) · no suman en los totales</td></tr>`+sinDia.map(fila).join(''):'');
-
-  document.getElementById('pltfoot').innerHTML=rows.length?`<tr class="totals-row">
-    <td colspan="5" style="text-align:right;font-size:11px;color:var(--txt2)">${rows.length} CAMIONES</td>
-    <td>${totR}+${totZ}</td><td colspan="5"></td>
-    <td style="text-align:right;white-space:nowrap">${eur(totCom)}</td><td colspan="2"></td></tr>`:'';
-
   const tarjeta=p=>{
-    const proc=getProceso(p);
-    return `<div class="vcard"${p.incidencia?' style="border-color:var(--al-brd)"':''}>
-      <div class="vcard-head">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:var(--pri)">📅 ${fd(diaPlanning(p))||'—'}${p.fecha_carga?' · 🚛 carga '+fd(p.fecha_carga):''}</div>
-          <div class="vcard-cliente">${esc(p.cliente||'—')}</div>
-          <span class="pbdg pbdg-${proc.cls}" style="margin-top:4px;display:inline-flex">${proc.label}</span>
-        </div>
-      </div>
-      ${p.proveedor?`<div class="vcard-row">🏭 <strong>${esc(p.proveedor)}</strong></div>`:''}
-      <div class="vcard-row">📦 <strong>${camionProducto(p)}</strong>${p.recoge_cliente==='si'?' · RECOGE CLIENTE':''}</div>
+    const proc=getProceso(p),paso=botonPaso(p);
+    return `<div class="vcard${avisoDe(p)?.urg?' vurg':''}">
+      <div style="font-size:11px;font-weight:700;color:var(--pri)">📅 ${fechaHoja(p)}${p.fecha_carga&&p.fecha_carga!==p.fecha_prevista?' · 🚛 carga '+fd(p.fecha_carga):''}</div>
+      <div class="vcard-cliente">${esc(p.cliente||'—')}</div>
+      <div style="margin:4px 0 8px"><span class="pbdg pbdg-${proc.cls}">${proc.label}</span>${avisoHTML(p)}</div>
+      <div class="vcard-row">📦 <strong>${camionProducto(p)}</strong>${p.proveedor?' · '+esc(p.proveedor):''}${p.recoge_cliente==='si'?' · RECOGE CLIENTE':''}</div>
       ${p.matriculas?`<div class="vcard-row">🔢 ${esc(p.matriculas)}</div>`:''}
-      ${p.factura||p.documento?`<div class="vcard-row">🧾 ${esc([p.documento,p.factura].filter(Boolean).join(' · '))}${p.cobro?' · ✅ '+fd(p.cobro):''}</div>`:''}
-      ${p.incidencia?`<div class="vcard-row" style="color:var(--al-txt)">⚠️ ${esc(p.incidencia)}</div>`:''}
-      ${p.precio_caja||p.comision?`<div class="vcard-footer"><span style="font-size:12px">${p.precio_caja?parseFloat(p.precio_caja).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3})+' €/caja':''}</span><strong style="color:var(--ok-txt)">${p.comision?eur(parseFloat(p.comision)):''}</strong></div>`:''}
+      ${p.factura||p.documento||p.cobro?`<div class="vcard-row">🧾 ${esc([p.documento,p.factura].filter(Boolean).join(' · ')||'Sin factura')}${p.cobro?' · ✅ '+fd(p.cobro):''}</div>`:''}
+      ${chipFac(p)}${chipJust(p)}
+      ${p.incidencia?`<div class="vcard-row" style="color:var(--al-txt)">📝 ${esc(p.incidencia)}</div>`:''}
+      ${p.precio_caja||p.comision?`<div class="vcard-row">${precio(p)?precio(p)+'/caja':''}${p.comision?`${p.precio_caja?' · ':''}comisión ${eur(parseFloat(p.comision))}`:''}</div>`:''}
+      ${paso?`<div class="vcard-btns">${paso}</div>`:''}
       <div class="vcard-btns">
         <button class="btn wa" onclick="sendWA(${p.id})">💬 WhatsApp</button>
-        <button class="btn" onclick="openPedido(${p.id})">✏️ Editar</button>
-        <button class="btn" onclick="duplicarPedido(${p.id})">📋 Duplicar</button>
-        ${proc.step===4?`<button class="btn ok" onclick="markCobrado(${p.id})" title="Marcar como cobrado hoy">✅ Cobrar</button>`:''}
+        <button class="btn no-alm" onclick="openPedido(${p.id})">✏️ Editar</button>
+        <button class="btn no-alm" onclick="duplicarPedido(${p.id})">📋 Duplicar</button>
       </div>
     </div>`;
   };
-  document.getElementById('plcards').innerHTML=(rows.map(tarjeta).join('')||'<div class="empty">Sin camiones en este mes</div>')
-    +(sinDia.length?`<div class="sec-title" style="margin-top:8px">⏳ Sin día asignado (${sinDia.length}) · no suman en los totales</div>`+sinDia.map(tarjeta).join(''):'');
+  const gs=[1,2,3,4].filter(g=>porGrupo[g].length&&(!_plGrupo||_plGrupo===g));
+  const vacio=_plGrupo?'No hay ninguno en este apartado':q||fprov?'Nada pendiente con este filtro':mes?'✅ Nada pendiente en '+esc(nomMes):'✅ Todo al día: no hay nada pendiente';
+  const titCob=`${verCob?'▾':'▸'} ✅ Cobrados · ${esc(nomMes)} (${cobrados.length})`;
+  document.getElementById('pltbody').innerHTML=(gs.map(g=>`<tr class="grupo grupo-${g}"><td colspan="12">${GRUPOS[g].tit} (${porGrupo[g].length})</td></tr>`+porGrupo[g].map(fila).join('')).join('')||`<tr><td colspan="12" class="empty">${vacio}</td></tr>`)
+    +(_plGrupo?'':`<tr class="grupo grupo-5"><td colspan="12"><button onclick="filtrarGrupo(5)">${titCob}</button></td></tr>`+(verCob?cobrados.map(fila).join(''):''));
+  document.getElementById('plcards').innerHTML=(gs.map(g=>`<div class="grupo grupo-${g}">${GRUPOS[g].tit} (${porGrupo[g].length})</div>`+porGrupo[g].map(tarjeta).join('')).join('')||`<div class="empty">${vacio}</div>`)
+    +(_plGrupo?'':`<button class="grupo grupo-5" onclick="filtrarGrupo(5)">${titCob}</button>`+(verCob?cobrados.map(tarjeta).join(''):''));
 
   // Resumen como el de la hoja: camiones por origen y por cliente
-  const cuenta=key=>{const m={};rows.forEach(p=>{const k=(p[key]||'').trim()||'Sin especificar';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
-  const bloque=(tit,lista)=>`<div class="card"><div class="sec-title">${tit}</div>${lista.map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--brd)"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;
-  document.getElementById('plresumen').innerHTML=rows.length?bloque('🏭 Camiones por origen',cuenta('proveedor'))+bloque('🛒 Camiones por cliente',cuenta('cliente')):'';
+  const cuenta=key=>{const m={};delMes.forEach(p=>{const k=(p[key]||'').trim()||'Sin especificar';m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+  const bloque=(tit,lista)=>`<div class="card"><div class="sec-title">${tit} · ${esc(nomMes)}</div>${lista.map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--brd)"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;
+  document.getElementById('plresumen').innerHTML=delMes.length?bloque('🏭 Camiones por origen',cuenta('proveedor'))+bloque('🛒 Camiones por cliente',cuenta('cliente')):'';
+}
+function proveedoresUsados(){return[...new Set(DB.pedidos.map(p=>(p.proveedor||'').trim()).filter(Boolean))].sort();}
+
+// ─── QUIÉN ENTRA ─────────────────────────────────────────────────────────────
+// Lo decide el enlace, en la base de datos: todo, almacen (salidas, facturas y entradas de stock) o pedidos (pedidos, matrículas y cobros)
+let _rol='todo';
+const ROLES={todo:'Acceso completo',almacen:'Abu y su hermano: entradas de stock y facturas',pedidos:'Francesc: pedidos, matrículas y cobros'};
+const PASO_ROL={servido:'almacen',factura:'almacen',matricula:'pedidos',cobro:'pedidos',comision:'pedidos'};
+const puede=paso=>_rol==='todo'||PASO_ROL[paso]===_rol;
+// ¿Le toca a esta persona lo que le falta al camión?
+function leToca(p){const g=grupoDe(p);return _rol==='todo'||(_rol==='almacen'?g<=3:g!==3);}
+// Mes al que pertenece un camión: el de su día o, si aún no lo tiene, el del pedido
+const diaPedido=p=>p.fecha_pedido||(p.created_at?today(new Date(p.created_at)):'');
+function mesDe(p){return(diaPlanning(p)||diaPedido(p)).slice(0,7);}
+const esteMes=()=>today().slice(0,7);
+function filtroMes(id){const el=document.getElementById(id);if(el.dataset.init!=='1'){el.value=esteMes();el.dataset.init='1';}return el.value;}
+const euros=v=>(parseFloat(v)||0).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+
+// ─── PRECIO SEGÚN ETIQUETA ───────────────────────────────────────────────────
+let PRECIOS={precio_etiq:9.3,precio_sin:9,margen:0.24};
+// null si está bien; tipo: es el precio del otro tipo de camión (no se deja guardar); lejos: se pasa del margen (se pregunta)
+function errorPrecio(precio,etiq){
+  const v=parseFloat(precio)||0;if(!v)return null;
+  const fijo=+(etiq?PRECIOS.precio_etiq:PRECIOS.precio_sin),otro=+(etiq?PRECIOS.precio_sin:PRECIOS.precio_etiq);
+  const dif=x=>Math.round(Math.abs(v-x)*1000)/1000;
+  const con=etiq?'con etiqueta':'sin etiqueta';
+  if(dif(otro)<dif(fijo))return{tipo:true,fijo,txt:`${euros(v)} es precio de camión ${etiq?'sin etiqueta':'con etiqueta'}. Un camión ${con} va a ${euros(fijo)}.`};
+  if(dif(fijo)>=PRECIOS.margen)return{fijo,txt:`${euros(v)} se aleja ${euros(dif(fijo))} del precio fijo ${con} (${euros(fijo)}).`};
+  return null;
+}
+// Un camión que ya estaba guardado solo se comprueba si se le cambia el precio o la etiqueta
+function precioDelForm(){
+  const precio=parseFloat(document.getElementById('i-precio').value)||0,etiq=document.getElementById('i-etiq').checked;
+  const p=_editPedId?DB.pedidos.find(x=>x.id===_editPedId):null;
+  if(p&&(parseFloat(p.precio_caja)||0)===precio&&(p.etiquetada==='si')===etiq)return null;
+  return errorPrecio(precio,etiq);
+}
+function revisarPrecio(){
+  revisarStock();
+  const etiq=document.getElementById('i-etiq').checked,vacio=!document.getElementById('i-precio').value,e=precioDelForm(),el=document.getElementById('precio-aviso');
+  const fijo=+(etiq?PRECIOS.precio_etiq:PRECIOS.precio_sin);
+  el.className='fgf precio-aviso'+(e?(e.tipo?' mal':' ojo'):'');
+  el.style.display=e||vacio?'':'none';
+  el.innerHTML=(e?`<span>${e.tipo?'❌':'⚠️'} ${esc(e.txt)}</span>`:'')+`<button type="button" class="btn sm" onclick="ponPrecio(${fijo})">Poner ${euros(fijo)}</button>`;
+}
+function ponPrecio(v){document.getElementById('i-precio').value=v;revisarPrecio();}
+
+// ─── REPETIDOS ───────────────────────────────────────────────────────────────
+const _junto=v=>(v||'').replace(/\s/g,'').toUpperCase();
+// La misma factura del mismo proveedor en otro camión: no se deja (la base de datos tampoco)
+function facturaRepetida(id,factura,prov){
+  const f=_junto(factura),p=DB.pedidos.find(x=>x.id===id),pr=v=>(v||'').trim().toLowerCase();
+  if(!f||(p&&p.factura===factura&&(p.proveedor||'')===prov))return'';
+  const o=DB.pedidos.filter(x=>x.id!==id&&_junto(x.factura)===f&&pr(x.proveedor)===pr(prov)).pop();
+  return o?`La factura ${factura} ya está puesta en el camión de ${o.cliente} del ${fd(diaPlanning(o)||diaPedido(o))}.`:'';
+}
+// Mismo cliente, día y palets, o la misma matrícula el mismo día: se avisa y se pregunta
+function camionRepetido(id,n){
+  const p=DB.pedidos.find(x=>x.id===id),dia=diaPlanning(n),cli=(n.cliente||'').trim().toLowerCase(),mat=_junto(n.matriculas),av=[];
+  if(!dia||(p&&['cliente','fecha_prevista','fecha_carga','pal_regular','pal_zero','matriculas'].every(k=>p[k]===n[k])))return'';
+  const ese=DB.pedidos.filter(x=>x.id!==id&&diaPlanning(x)===dia),pal=x=>`${x.pal_regular||0}+${x.pal_zero||0}`;
+  const o=pal(n)!=='0+0'&&ese.find(x=>(x.cliente||'').trim().toLowerCase()===cli&&pal(x)===pal(n));
+  if(o)av.push(`Ya hay un camión de ${o.cliente} el ${fd(dia)} con ${pal(o)} palets.`);
+  const m=/\d{4}[A-Z]{3}/.test(mat)&&ese.find(x=>_junto(x.matriculas)===mat);
+  if(m)av.push(`Esa matrícula ya está en el camión de ${m.cliente} del ${fd(dia)}.`);
+  return av.join('\n');
+}
+
+// ─── COMISIONES POR SEMANA ───────────────────────────────────────────────────
+// Semana de lunes a domingo, por el día del camión en el planning. Al cerrarla se guarda la lista tal como está.
+const masDias=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const lunesDe=d=>masDias(d,-(new Date(d).getUTCDay()+6)%7);
+const detCierre=c=>{try{const l=JSON.parse(c.detalle);return Array.isArray(l)?l:[];}catch{return[];}};
+// Semana en la que ya se pagó la comisión de este camión, si no es la semana l
+const pagadoEn=(id,l)=>DB.cierres.find(c=>c.semana!==l&&detCierre(c).some(x=>x.id===id))?.semana||'';
+const camionesSemana=l=>enSemana(l).filter(p=>!pagadoEn(p.id,l));
+const enSemana=l=>DB.pedidos.filter(p=>/^\d{4}-\d\d-\d\d$/.test(diaPlanning(p))&&lunesDe(diaPlanning(p))===l).sort((a,b)=>diaPlanning(a).localeCompare(diaPlanning(b))||a.id-b.id);
+const fichaCom=p=>({id:p.id,dia:diaPlanning(p),cliente:p.cliente||'',proveedor:p.proveedor||'',etiq:p.etiquetada==='si',comision:parseFloat(p.comision)||0});
+const sumaCom=l=>Math.round(l.reduce((s,x)=>s+(+x.comision||0),0)*100)/100;
+function rComisiones(){
+  const mes=filtroMes('com-mes'),pag=document.getElementById('page-comisiones');
+  const sem=[...new Set(DB.pedidos.filter(p=>/^\d{4}-\d\d-\d\d$/.test(diaPlanning(p))&&(!mes||mesDe(p)===mes)).map(p=>lunesDe(diaPlanning(p))).concat(DB.cierres.map(c=>c.semana).filter(l=>!mes||l.slice(0,7)===mes||masDias(l,6).slice(0,7)===mes)))].sort().reverse();
+  const sinDia=DB.pedidos.filter(p=>!diaPlanning(p)&&!pagadoEn(p.id,'')&&(!mes||mesDe(p)===mes)).length;
+  pag.classList.toggle('vacio',!sem.length&&!sinDia);
+  let abierto=0,cerrado=0;
+  const abiertas=new Set([...document.querySelectorAll('#com-lista details[open]')].map(d=>d.dataset.sem)),primera=!document.querySelector('#com-lista details');
+  const html=sem.map(l=>{
+    const c=DB.cierres.find(x=>x.semana===l),ahora=camionesSemana(l).map(fichaCom);
+    const lista=c?detCierre(c):ahora,otra=enSemana(l).map(p=>[p,pagadoEn(p.id,l)]).filter(x=>x[1]);
+    const total=c?+c.total:sumaCom(ahora),sin=lista.filter(x=>!x.comision).length;
+    if(c)cerrado+=total;else abierto+=total;
+    // Si un camión cerrado cambia de día sigue pagado aquí. Solo avisa si cambia una comisión, se borra uno o entra uno sin pagar.
+    const firma=v=>JSON.stringify(v.map(x=>[x.id,+x.comision]).sort((a,b)=>a[0]-b[0]));
+    const movidos=c?lista.filter(x=>!ahora.some(y=>y.id===x.id)).map(x=>DB.pedidos.find(p=>p.id===x.id)).filter(Boolean).map(fichaCom):[];
+    const cambio=c&&firma(lista)!==firma([...ahora,...movidos]);
+    return `<details class="semana${c?' cerrada':''}" data-sem="${l}"${(primera?!c:abiertas.has(l))?' open':''}>
+      <summary><span class="sem-tit">Semana del ${fd(l)} al ${fd(masDias(l,6))}</span><span class="pbdg pbdg-${c?5:2}">${c?'🔒 Cerrada el '+fd(c.cerrada):'Abierta'}</span><span class="sem-tot">${euros(total)}</span></summary>
+      ${cambio?`<div class="precio-aviso ojo"><span>⚠️ Algún camión ha cambiado después del cierre. Ahora sumaría ${euros(sumaCom(ahora))}. Para actualizarla, reábrela y vuelve a cerrarla.</span></div>`:''}
+      ${lista.map(x=>`<div class="sem-fila"><span class="sem-dia">${fd(x.dia).slice(0,5)}</span><span class="sem-cli">${esc(x.cliente||'—')}<small>${esc(x.proveedor)}${x.etiq?' · ETIQ':''}</small></span>${c?`<b>${euros(x.comision)}</b>`:`<button class="btn sm${x.comision?'':' paso ok'}" onclick="rapido(${+x.id},'comision')">${x.comision?euros(x.comision):'Poner comisión'}</button>`}</div>`).join('')}
+      ${otra.map(([p,s])=>`<div class="sem-fila" style="color:var(--txt2)"><span class="sem-dia">${fd(diaPlanning(p)).slice(0,5)}</span><span class="sem-cli">${esc(p.cliente||'—')}<small>Ya pagado en la semana del ${fd(s)}</small></span><b>—</b></div>`).join('')}
+      <div class="sem-pie"><span>${lista.length} ${lista.length===1?'camión':'camiones'}${sin?` · ${sin} sin comisión`:''}</span>${c?`<button class="btn sm" onclick="reabrirSemana('${l}')">Reabrir</button>`:lista.length?`<button class="btn p" onclick="cerrarSemana('${l}')">🔒 Cerrar semana</button>`:''}</div>
+    </details>`;
+  }).join('');
+  document.getElementById('com-tot').innerHTML=`<div class="mc"><div class="mc-l">Por cerrar</div><div class="mc-v" style="color:var(--wn-txt)">${euros(abierto)}</div></div><div class="mc"><div class="mc-l">🔒 Cerrado</div><div class="mc-v" style="color:var(--ok-txt)">${euros(cerrado)}</div></div>`;
+  document.getElementById('com-lista').innerHTML=(sinDia?`<div class="alert-item wn" style="max-width:760px"><div>📅 <span>Camiones sin fecha: ${sinDia}</span><div style="font-size:12px;color:var(--txt2)">Su comisión entrará en la semana del día que se les ponga.</div></div></div>`:'')+html;
+}
+async function cerrarSemana(l){
+  const ps=camionesSemana(l),lista=ps.map(fichaCom);if(!lista.length)return;
+  const sin=lista.filter(x=>!x.comision).length,noServ=ps.filter(p=>!servido(p)).length;
+  const avisos=[masDias(l,6)>=today()?'La semana todavía no ha terminado.':'',sin?`Camiones sin comisión puesta: ${sin}`:'',noServ?`Camiones sin marcar como servidos: ${noServ}`:''].filter(Boolean);
+  if(!confirm(`¿Cerrar la semana del ${fd(l)} al ${fd(masDias(l,6))}?\nTotal: ${euros(sumaCom(lista))}`+(avisos.length?'\n\n'+avisos.map(x=>'⚠️ '+x).join('\n'):'')))return;
+  await unaVez('Guardando...',async()=>{
+    const r=await sbInsert(T_CIE,{semana:l,cerrada:today(),total:sumaCom(lista),camiones:lista.length,detalle:JSON.stringify(lista)});
+    if(fallo(r)){alert(r.__code__==='23505'?'Esta semana ya está cerrada. Pulsa 🔄 para verla.':'❌ No se ha podido guardar.\n'+r.__msg__);return;}
+    ponFila(DB.cierres,r);rComisiones();
+  });
+}
+async function reabrirSemana(l){
+  const c=DB.cierres.find(x=>x.semana===l);if(!c||!confirm('¿Reabrir esta semana? Se borra el cierre guardado y podrás cerrarla otra vez.'))return;
+  await unaVez('Guardando...',async()=>{
+    const r=await sbDelete(T_CIE,c.id);
+    if(fallo(r)){alert('❌ No se ha podido guardar.\n'+r.__msg__);return;}
+    DB.cierres=DB.cierres.filter(x=>x.id!==c.id);rComisiones();
+  });
+}
+
+// ─── STOCK RESERVADO ─────────────────────────────────────────────────────────
+// Al apuntar un camión sus palets quedan reservados. Al marcarlo servido o ponerle factura salen del almacén (lo hace la base de datos).
+const vendido=p=>lleno(p.albaran)||lleno(p.fecha_albaran)||lleno(p.factura);
+const paletsDe=p=>{const e=p.etiquetada==='si'?'_etiq':'_sin';return[['reg'+e,parseInt(p.pal_regular)||0],['zero'+e,parseInt(p.pal_zero)||0]].filter(x=>x[1]>0);};
+// Los camiones de hace más de un mes que se quedaron a medias no reservan nada
+const reserva=p=>!vendido(p)&&!servido(p)&&(diaPlanning(p)||diaPedido(p))>=masDias(today(),-31);
+const reservado=(tipo,menos)=>tipo?DB.pedidos.filter(p=>p.id!==menos&&reserva(p)).reduce((s,p)=>s+(paletsDe(p).find(x=>x[0]===tipo)?.[1]||0),0):0;
+const contado=s=>s.cajas!==0||DB.movimientos.some(m=>m.stock_id===s.id); // aún no se ha puesto cuánto hay
+const libre=(s,menos)=>s.cajas-reservado(s.tipo,menos);
+// En el formulario: cuánto queda si se guarda este camión
+function revisarStock(){
+  const el=document.getElementById('stock-aviso'),v=id=>document.getElementById(id).value,ya=_editPedId?DB.pedidos.find(x=>x.id===_editPedId):null;
+  const l=ya&&(vendido(ya)||!reserva(ya))?[]:paletsDe({etiquetada:document.getElementById('i-etiq').checked?'si':'',pal_regular:v('i-palr'),pal_zero:v('i-palz')}).map(([tipo,n])=>{
+    const s=DB.stock.find(x=>x.tipo===tipo);if(!s||!contado(s))return'';
+    const d=libre(s,_editPedId),q=d-n;
+    return`<div${q<0?' class="falta"':''}>${q<0?'⚠️':'📦'} <span>${esc(s.producto)}</span>: <span>${q<0?`hay ${Math.max(0,d)} palets libres y faltan ${-q}`:`hay ${d} palets libres y quedarán ${q}`}</span></div>`;
+  }).filter(Boolean);
+  el.innerHTML=l.join('');el.style.display=l.length?'':'none';
+}
+
+// ─── ENTRADAS PREVISTAS ──────────────────────────────────────────────────────
+const porLlegar=()=>DB.entradas.filter(e=>!e.recibida).sort((a,b)=>(a.fecha||'9999').localeCompare(b.fecha||'9999')||a.id-b.id);
+const entradasTarde=()=>_rol==='pedidos'?[]:porLlegar().filter(e=>e.fecha.startsWith(esteMes())&&e.fecha<today());
+const nomStock=id=>DB.stock.find(s=>s.id===id)?.producto||'—';
+function rEntradas(){
+  const l=porLlegar();
+  document.getElementById('ent-lista').innerHTML=l.length?l.map(e=>`<div class="alert-item${e.fecha&&e.fecha<today()?'':' wn'}" style="flex-wrap:wrap"><div style="flex:1;min-width:200px"><strong>${esc(nomStock(e.stock_id))}</strong><div style="font-size:12px">${e.cajas} palets</div><div style="font-size:11px;color:var(--txt2)">📅 ${fd(e.fecha)||'Sin fecha'}${e.proveedor?' · '+esc(e.proveedor):''}${e.notas?' · '+esc(e.notas):''}</div></div>
+    <button class="btn sm paso ok" onclick="recibirEntrada(${e.id})">✅ Ha llegado</button><button class="btn sm" onclick="openEntrada(${e.id})" title="Editar">✏️</button></div>`).join(''):'<div class="empty" style="padding:14px">No hay entradas previstas</div>';
+}
+let _editEntId=null;
+function openEntrada(id){
+  _editEntId=id||null;
+  const e=DB.entradas.find(x=>x.id===id),pon=(k,v)=>document.getElementById(k).value=v||'';
+  document.getElementById('enttitle').textContent=e?'Editar entrada prevista':'Nueva entrada prevista';
+  document.getElementById('entdel').style.display=e?'':'none';
+  document.getElementById('e-prod').innerHTML=DB.stock.map(s=>`<option value="${s.id}">${esc(s.producto)}</option>`).join('');
+  if(e)pon('e-prod',e.stock_id);
+  pon('e-fecha',e?.fecha);pon('e-cajas',e?.cajas);pon('e-prov',e?.proveedor);pon('e-notas',e?.notas);
+  document.getElementById('prov-list').innerHTML=proveedoresUsados().map(v=>`<option value="${esc(v)}">`).join('');
+  document.getElementById('entov').style.display='flex';_foto=fotoForm();
+}
+async function saveEntrada(){
+  const v=k=>document.getElementById(k).value.trim();
+  const obj={stock_id:parseInt(v('e-prod')),fecha:v('e-fecha'),cajas:parseInt(v('e-cajas'))||0,proveedor:v('e-prov'),notas:v('e-notas')};
+  if(!obj.stock_id||obj.cajas<=0){alert('Introduce el número de palets');return;}
+  await unaVez('Guardando...',async()=>{
+    const r=_editEntId?await sbUpdate(T_ENT,_editEntId,obj):await sbInsert(T_ENT,obj);
+    if(fallo(r)){alert('❌ No se ha podido guardar.\n'+r.__msg__);return;}
+    ponFila(DB.entradas,r);closeModal();rStock();rAlertas();
+    logActividad('stock','Entrada prevista: '+nomStock(r.stock_id));
+  });
+}
+async function delEntrada(){
+  const id=_editEntId;if(!id||!confirm('¿Eliminar esta entrada prevista?'))return;
+  await unaVez('Eliminando...',async()=>{
+    const r=await sbDelete(T_ENT,id);
+    if(fallo(r)){alert('❌ No se ha podido eliminar.\n'+r.__msg__);return;}
+    DB.entradas=DB.entradas.filter(x=>x.id!==id);closeModal();rStock();rAlertas();
+  });
+}
+async function recibirEntrada(id){
+  const e=DB.entradas.find(x=>x.id===id);if(!e||!confirm(`¿Han llegado ${e.cajas} palets?\n${nomStock(e.stock_id)}\nSe suman al stock.`))return;
+  await unaVez('Actualizando stock...',async()=>{
+    const r=await sbRpc('recibir_entrada_cocacola',{p_id:id,p_fecha:today()});
+    if(fallo(r)){alert('❌ No se ha podido guardar.\n'+r.__msg__);return;}
+    ponFila(DB.entradas,r);await recargarStock();rStock();rAlertas();_autoRefreshHistorial();
+    logActividad('stock','Entrada recibida: '+nomStock(r.stock_id));
+  });
+}
+
+// ─── TRADUCIR LA NOTA DEL WHATSAPP ───────────────────────────────────────────
+// Solo sale fuera el texto de la nota (servicio gratuito MyMemory): nunca el cliente, los precios ni el resto del mensaje
+const FRASES={'pendiente':'pending','pendiente de pago':'pending payment','pendiente de cobro':'pending payment','pendiente de confirmar':'to be confirmed','pendiente de matrícula':'truck plates pending','pendiente de factura':'invoice pending','pendiente de cargar':'pending loading','urgente':'urgent','recoge cliente':'customer collects','sin etiqueta':'unlabelled','con etiqueta':'labelled','etiquetada':'labelled'};
+const _tradu=new Map();
+function esIngles(t){
+  const n=r=>(t.toLowerCase().match(r)||[]).length;
+  return n(/\b(the|and|of|to|for|with|is|are|please|pending|before|after|at|on|from|not|must|truck|pallets|invoice|payment|delivery|loading|customer|call)\b/g)>n(/[áéíóúñ¿¡]|\b(el|la|los|las|de|del|que|y|con|para|por|en|un|una|falta|pendiente|cliente|camión|factura|pago|llamar|antes|hora|sin|al)\b/g);
+}
+async function traducir(txt,a){
+  txt=txt.trim();const k=a+'|'+txt;
+  if(!txt||esIngles(txt)===(a==='en'))return txt;
+  if(_tradu.has(k))return _tradu.get(k);
+  const f=a==='en'?FRASES[txt.toLowerCase().replace(/[.\s]+$/,'')]:'';
+  if(f)return f[0].toUpperCase()+f.slice(1);
+  if(new TextEncoder().encode(txt).length>490)return null;
+  try{
+    const r=await fetch('https://api.mymemory.translated.net/get',{method:'POST',body:new URLSearchParams({q:txt,langpair:a==='en'?'es|en':'en|es'}),referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});
+    const d=await r.json();
+    if(+d.responseStatus!==200||!d.responseData?.translatedText)return null;
+    const e=document.createElement('textarea');e.innerHTML=d.responseData.translatedText;
+    _tradu.set(k,e.value);return e.value;
+  }catch{return null;}
+}
+const productoEn=t=>t.replace(/ sin etiqueta$/,' (unlabelled)').replace(/ etiquetada$/,' (labelled)');
+
+// ─── JUSTIFICANTES DE PAGO ───────────────────────────────────────────────────
+// Los subís vosotros o el cliente con su enlace. Que llegue uno no marca el camión como cobrado: eso lo confirmáis vosotros.
+const JUS_SEL='select=id,created_at,pedido_id,nombre,tipo,origen,clase',JUS_COLS='&'+JUS_SEL; // el archivo solo se descarga al abrirlo
+const justDe=(id,clase='pago')=>DB.justificantes.filter(j=>j.pedido_id===id&&j.clase===clase);
+const TXT_JUS={pago:{tit:'📎 Justificantes de pago',sub:'📎 Subir justificante',nada:'Todavía no hay ningún justificante'},factura:{tit:'📄 Archivo de la factura',sub:'📄 Subir la factura',nada:'Todavía no se ha guardado la factura'}};
+// La factura la guarda quien la hace (acceso completo o almacén); con el enlace de pedidos se puede ver
+function chipFac(p){
+  const n=justDe(p.id,'factura').length;
+  if(!n&&(!lleno(p.factura)||!puede('factura')))return'';
+  return`<button class="btn sm just${n?' hay':''}" onclick="openJust(${p.id},'factura')">📄 ${n?(n>1?`Ver factura (${n})`:'Ver factura'):'Guardar la factura'}</button>`;
+}
+function chipJust(p){
+  if(_rol==='almacen')return'';
+  const n=justDe(p.id).length;
+  if(!n&&!lleno(p.factura)&&!lleno(p.cobro))return'';
+  return`<button class="btn sm just${n?' hay':''}" onclick="openJust(${p.id})">📎 ${n?(n>1?n+' justificantes':'Justificante'):'Añadir justificante'}</button>`;
+}
+// Las fotos se reducen y se guardan en JPG; los PDF, tal cual (hasta 3 MB)
+async function leerArchivo(f){
+  const b64=b=>new Promise((ok,mal)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=mal;r.readAsDataURL(b);});
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+    if(f.size>3e6)throw new Error('El PDF pesa demasiado (máximo 3 MB). Prueba con una foto o una captura.');
+    return{nombre:f.name.slice(0,200),tipo:'application/pdf',datos:await b64(f)};
+  }
+  const url=URL.createObjectURL(f);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.naturalWidth*k));cv.height=Math.max(1,Math.round(img.naturalHeight*k));
+    const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);
+    return{nombre:f.name.slice(0,200),tipo:'image/jpeg',datos:cv.toDataURL('image/jpeg',.82).split(',')[1]};
+  }catch{throw new Error('No se puede leer este archivo. Usa una foto, una captura o un PDF.');}
+  finally{URL.revokeObjectURL(url);}
+}
+// Devuelve el texto del error, o nada si ha ido bien
+async function guardarJust(id,f,clase='pago'){
+  let a;try{a=await leerArchivo(f);}catch(e){return e.message;}
+  const r=await sbReq(T_JUS+'?'+JUS_SEL,'POST',{pedido_id:id,clase,...a});
+  if(fallo(r))return r.__msg__;
+  ponFila(DB.justificantes,r[0]);
+  logActividad('pedido',(clase==='factura'?'Archivo de factura guardado: ':'Justificante guardado: ')+(DB.pedidos.find(p=>p.id===id)?.cliente||''));
+}
+let _jusId=null,_jusClase='pago';const _jusUrl=new Map();
+function openJust(id,clase='pago'){
+  _jusId=id;_jusClase=clase;const p=DB.pedidos.find(x=>x.id===id);if(!p)return;
+  document.getElementById('jusinfo').innerHTML=`<strong>${esc(p.cliente||'—')}</strong> · ${p.factura?'Fra. '+esc(p.factura):'Sin factura'}${p.cobro?' · ✅ '+fd(p.cobro):''}`;
+  document.getElementById('justit').textContent=TXT_JUS[clase].tit;
+  const sub=document.getElementById('jus-sub');sub.textContent=TXT_JUS[clase].sub;sub.style.display=clase==='pago'||puede('factura')?'':'none';
+  document.getElementById('jusped').innerHTML=clase==='pago'?'<button class="btn" onclick="pedirJust()">💬 Pedírselo al cliente</button>':'';
+  document.getElementById('jusov').style.display='flex';pintarJust();
+}
+function pintarJust(){
+  const l=justDe(_jusId,_jusClase),borra=_jusClase==='pago'||puede('factura'),p=DB.pedidos.find(x=>x.id===_jusId);
+  document.getElementById('juslista').innerHTML=l.length?l.map(j=>`<div class="jus"><div class="jus-cab"><span>${j.tipo==='application/pdf'?'📄':'🖼️'} <span translate="no">${esc(j.nombre||'archivo')}</span><small>${j.origen==='cliente'?'Lo envió el cliente':'Lo subimos nosotros'} · ${new Date(j.created_at).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',year:'numeric'})}</small></span><span id="jver-${j.id}"><button class="btn sm" onclick="verJust(${j.id})">Ver</button></span>${borra?`<button class="btn sm danger" onclick="delJust(${j.id})" aria-label="Eliminar">🗑</button>`:''}</div><div id="jimg-${j.id}"></div></div>`).join(''):`<div class="empty" style="padding:14px">${TXT_JUS[_jusClase].nada}</div>`;
+  document.getElementById('juscobro').innerHTML=_jusClase==='pago'&&l.length&&p&&!lleno(p.cobro)&&puede('cobro')?`<button class="btn p" onclick="closeModal();rapido(${p.id},'cobro')">✅ Marcar como cobrado</button>`:'';
+}
+async function verJust(id){
+  let u=_jusUrl.get(id);const j=DB.justificantes.find(x=>x.id===id);
+  if(!u){
+    const r=await unaVez('Cargando...',()=>sbReq(`${T_JUS}?id=eq.${id}&select=tipo,datos`));
+    if(!r)return;
+    if(fallo(r)||!r[0]){alert('❌ No se ha podido abrir.\n'+(r.__msg__||NO_EXISTE.__msg__));return;}
+    const b=Uint8Array.from(atob(r[0].datos),c=>c.charCodeAt(0));
+    u=URL.createObjectURL(new Blob([b],{type:r[0].tipo==='application/pdf'?'application/pdf':'image/jpeg'}));_jusUrl.set(id,u);
+  }
+  const ver=document.getElementById('jver-'+id);if(!ver)return;
+  ver.innerHTML=`<a class="btn sm paso ok" href="${u}" target="_blank" rel="noopener">Abrir</a>`;
+  if(j.tipo!=='application/pdf')document.getElementById('jimg-'+id).innerHTML=`<img src="${u}" alt="">`;
+}
+async function subirJust(el){
+  const f=el.files[0],id=_jusId,clase=_jusClase;if(!f)return;
+  await unaVez('Guardando...',async()=>{const e=await guardarJust(id,f,clase);if(e)alert('❌ No se ha podido guardar el archivo.\n'+e);});
+  el.value='';pintarJust();rPedidos();rAlertas();
+}
+async function delJust(id){
+  if(!confirm('¿Eliminar este archivo?\nNo se puede recuperar.'))return;
+  await unaVez('Eliminando...',async()=>{
+    const r=await sbDelete(T_JUS,id);
+    if(fallo(r)){alert('❌ No se ha podido eliminar.\n'+r.__msg__);return;}
+    DB.justificantes=DB.justificantes.filter(x=>x.id!==id);
+  });
+  pintarJust();rPedidos();rAlertas();
+}
+async function pedirJust(){
+  const p=DB.pedidos.find(x=>x.id===_jusId),k=await unaVez('Cargando...',()=>sbRpc('pedir_justificante_cocacola',{p_id:p.id}));
+  if(!k)return;
+  if(fallo(k)){alert('❌ '+k.__msg__);return;}
+  const url=l=>`${location.origin}${location.pathname}#j=${k}&l=${l}`,fac=p.factura?` ${p.factura}`:'';
+  const msg={es:`Hola, ¿nos puedes enviar el justificante de pago de la factura${fac} de Coca-Cola? Puedes subirlo aquí:\n${url('es')}`,en:`Hello, could you send us the proof of payment for the Coca-Cola invoice${fac}? You can upload it here:\n${url('en')}`};
+  let tel=(DB.contactos.find(c=>(c.nombre||'').trim().toLowerCase()===(p.cliente||'').trim().toLowerCase())?.telefono||'').replace(/[^\d+]/g,'').replace(/^(\+|00)/,'');
+  if(/^[6789]\d{8}$/.test(tel))tel='34'+tel;
+  const a=(l,t)=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(msg[l])}">${t}</a>`;
+  document.getElementById('jusped').innerHTML=a('es','💬 🇪🇸 Español')+a('en','💬 🇬🇧 English')+`<button class="btn" onclick="copiarEnlace('${esc(url('es'))}')">🔗 Copiar enlace</button><div class="jus-nota">Con este enlace el cliente solo puede enviar el justificante de esta factura. No ve nada más.</div>`;
+}
+// Página del cliente (#j=...): no carga nada de la app
+const _cliJ=/[#&]j=([\w-]+)/.exec(location.hash)?.[1]||'';
+async function paginaCliente(){
+  document.getElementById('cli').style.display='flex';
+  document.getElementById('cli-idioma').textContent=LANG==='en'?'🇪🇸 Español':'🇬🇧 English';
+  const r=await sbRpc('ver_justificante_cocacola',{p_clave:_cliJ}),inf=document.getElementById('cli-info');
+  if(fallo(r)||!r){inf.textContent=r?r.__msg__:'Este enlace ya no es válido. Pide el enlace nuevo.';return;}
+  inf.innerHTML=`<strong>${esc(r.cliente)}</strong><br>${r.factura?`<span>Factura</span>: <strong>${esc(r.factura)}</strong>`:r.carga?`<span>Fecha de carga</span>: <strong>${fd(r.carga)}</strong>`:''}`;
+  document.getElementById('cli-form').style.display='';
+  if(r.enviados)document.getElementById('cli-msg').textContent=`Justificantes ya enviados: ${r.enviados}`;
+}
+async function enviarCliente(el){
+  const f=el.files[0],m=document.getElementById('cli-msg'),b=document.getElementById('cli-btn');if(!f)return;
+  b.style.display='none';m.className='';m.textContent='Enviando...';
+  let e='';
+  try{const a=await leerArchivo(f),r=await sbRpc('enviar_justificante_cocacola',{p_clave:_cliJ,p_nombre:a.nombre,p_tipo:a.tipo,p_datos:a.datos});if(fallo(r))e=r.__msg__;}catch(x){e=x.message;}
+  el.value='';b.style.display='';
+  m.className=e?'mal':'bien';m.textContent=e?'❌ '+e:'✅ Justificante enviado. ¡Gracias!';
+}
+
+// ─── EXCEL ───────────────────────────────────────────────────────────────────
+// Genera el .xlsx aquí mismo, sin librerías de fuera. El del proveedor nunca lleva comisión, incidencias ni notas.
+const XL_TXT={
+  es:{carga:'Fecha carga',pedido:'Fecha pedido',cliente:'Cliente',reg:'Palets Regular',zero:'Palets Zero',etiq:'Etiquetada',doc:'Documento',fac:'Nº factura',ffac:'Fecha factura',matr:'Matrículas',precio:'Precio/caja (€)',cobro:'Fecha cobro',ok:'Comprobado (sí/no)',obs:'Observaciones',si:'Sí',total:'TOTAL',hoja:'Camiones'},
+  en:{carga:'Loading date',pedido:'Order date',cliente:'Customer',reg:'Regular pallets',zero:'Zero pallets',etiq:'Labelled',doc:'Document',fac:'Invoice no.',ffac:'Invoice date',matr:'Truck plates',precio:'Price/case (€)',cobro:'Payment date',ok:'Checked (yes/no)',obs:'Remarks',si:'Yes',total:'TOTAL',hoja:'Trucks'}
+};
+function abrirExcel(){
+  const mes=document.getElementById('pl-mes').value,ps=proveedoresUsados(),act=document.getElementById('pl-prov').value;
+  const s=document.getElementById('x-prov');
+  s.innerHTML=ps.map(v=>`<option value="${esc(v)}"${v===act?' selected':''}>${esc(v)}</option>`).join('');
+  document.getElementById('x-desde').value=mes?mes+'-01':'';
+  document.getElementById('x-hasta').value=mes?mes+'-'+String(new Date(+mes.slice(0,4),+mes.slice(5),0).getDate()).padStart(2,'0'):'';
+  document.getElementById('xlov').style.display='flex';
+  document.getElementById('x-comp').style.display=navigator.canShare?.({files:[new File(['x'],'x.xlsx',{type:XL_MIME})]})?'':'none';
+  resumenExcel();
+}
+const XL_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function datosExcel(){
+  const v=id=>document.getElementById(id).value,c=id=>document.getElementById(id).checked;
+  const prov=v('x-tipo')==='prov',desde=v('x-desde'),hasta=v('x-hasta');
+  const rows=DB.pedidos.filter(p=>{
+    const d=p.fecha_carga||p.fecha_prevista||'';
+    if(prov&&(p.proveedor||'').trim()!==v('x-prov'))return false;
+    if(c('x-fac')&&!lleno(p.factura))return false;
+    return!(desde||hasta)||(d&&(!desde||d>=desde)&&(!hasta||d<=hasta));
+  }).sort((a,b)=>(a.fecha_carga||a.fecha_prevista||'9999').localeCompare(b.fecha_carga||b.fecha_prevista||'9999')||a.id-b.id);
+  return{rows,prov,nomProv:v('x-prov'),t:XL_TXT[prov?v('x-idioma'):'es'],precio:!prov||c('x-precio'),cobro:!prov||c('x-cobro'),desde,hasta};
+}
+function resumenExcel(){
+  const prov=document.getElementById('x-tipo').value==='prov',col=!prov||document.getElementById('x-cobro').checked;
+  document.querySelectorAll('.x-prov').forEach(e=>e.style.display=prov?'':'none');
+  const{rows}=datosExcel(),sin=rows.filter(p=>!lleno(p.factura)).length;
+  document.getElementById('x-res').textContent=rows.length?`Saldrán ${rows.length} camiones${sin?`, ${sin} todavía sin factura`:', todos con factura'}.`:'No hay camiones con estos filtros.';
+  document.getElementById('x-nota').textContent=prov?'No lleva comisiones, incidencias ni notas internas.':'⚠️ Lleva comisiones e incidencias: es solo para vosotros.';
+  if(col)document.getElementById('x-nota').insertAdjacentHTML('beforeend','<br><span>Colores: amarillo cobrado, naranja falta cobrar, verde con matrícula y sin factura.</span>');
+}
+function hacerExcel(){
+  const{rows,prov,nomProv,t,precio,cobro,desde,hasta}=datosExcel();
+  if(!rows.length){alert('No hay camiones con estos filtros.');return null;}
+  // [título, ancho, tipo (t texto, d fecha, n entero, e euros), valor, suma]
+  const cols=[
+    [t.carga,13,'d',p=>p.fecha_carga||p.fecha_prevista],[t.pedido,13,'d',p=>p.fecha_pedido],
+    ...(prov?[]:[['Proveedor',22,'t',p=>p.proveedor]]),
+    [t.cliente,32,'t',p=>p.cliente],[t.reg,14,'n',p=>p.pal_regular,1],[t.zero,12,'n',p=>p.pal_zero,1],
+    [t.etiq,11,'t',p=>p.etiquetada==='si'?t.si:''],[t.doc,18,'t',p=>p.documento],[t.fac,16,'t',p=>p.factura],[t.ffac,13,'d',p=>p.fecha_factura],[t.matr,22,'t',p=>p.matriculas],
+    ...(precio?[[t.precio,14,'e',p=>p.precio_caja]]:[]),...(cobro?[[t.cobro,13,'d',p=>p.cobro]]:[]),
+    ...(prov?[[t.ok,18,'t',()=>''],[t.obs,34,'t',()=>'']]:[['Comisión (€)',13,'e',p=>p.comision,1],['Estado',18,'t',p=>getProceso(p).label.replace(/^\S+\s/,'')],['Incidencias',36,'t',p=>p.incidencia],['Notas',30,'t',p=>p.notas]])
+  ];
+  const slug=(prov?nomProv:'todos').normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+  const per=desde&&hasta&&desde.slice(0,7)===hasta.slice(0,7)?desde.slice(0,7):[desde,hasta].filter(Boolean).join('_a_')||'todo';
+  return new File([xlsx(t.hoja,cols,rows,t.total,cobro?p=>({am:7,na:8,ve:9}[colorHoja(p)]||0):null)],`camiones-${slug}-${per}.xlsx`,{type:XL_MIME});
+}
+function bajarExcel(){
+  const f=hacerExcel();if(!f)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeModal();
+}
+async function compartirExcel(){
+  const f=hacerExcel();if(!f)return;
+  try{await navigator.share({files:[f],title:f.name});closeModal();}
+  catch(e){if(e.name!=='AbortError')alert('No se ha podido compartir. Usa «Descargar».');}
+}
+// color: estilo de la primera casilla de cada fila (amarillo cobrado, naranja por cobrar, verde con matrícula y sin factura)
+function xlsx(hoja,cols,rows,total,color){
+  const x=v=>String(v??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const L=i=>(i>25?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26);
+  const txt=(r,v,s)=>`<c r="${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const cel=(r,tp,v,s)=>{
+    if(v===''||v==null)return`<c r="${r}" s="${s||1}"/>`;
+    if(tp==='d'&&/^\d{4}-\d\d-\d\d$/.test(v))return`<c r="${r}" s="${s||3}"><v>${Date.parse(v)/864e5+25569}</v></c>`;
+    if(tp==='n'||tp==='e'){const n=parseFloat(v)||0;return n?`<c r="${r}" s="${tp==='e'?4:1}"><v>${n}</v></c>`:`<c r="${r}" s="1"/>`;}
+    return txt(r,v,1);
+  };
+  const n=rows.length+1,fin=L(cols.length-1);
+  const filas=`<row r="1" ht="30" customHeight="1">${cols.map((c,i)=>txt(L(i)+1,c[0],2)).join('')}</row>`
+    +rows.map((p,j)=>`<row r="${j+2}">${cols.map((c,i)=>cel(L(i)+(j+2),c[2],c[3](p),i===0&&color?color(p):0)).join('')}</row>`).join('')
+    +`<row r="${n+1}">${cols.map((c,i)=>i===0?txt('A'+(n+1),total,5):c[4]?`<c r="${L(i)+(n+1)}" s="${c[2]==='e'?6:5}"><f>SUM(${L(i)}2:${L(i)}${n})</f><v>${rows.reduce((s,p)=>s+(parseFloat(c[3](p))||0),0)}</v></c>`:`<c r="${L(i)+(n+1)}" s="5"/>`).join('')}</row>`;
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/';
+  const bor='<left style="thin"><color rgb="FFDDDDDD"/></left><right style="thin"><color rgb="FFDDDDDD"/></right><top style="thin"><color rgb="FFDDDDDD"/></top><bottom style="thin"><color rgb="FFDDDDDD"/></bottom><diagonal/>';
+  const xf=(num,font,fill,al='')=>`<xf numFmtId="${num}" fontId="${font}" fillId="${fill}" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"${al?` applyAlignment="1">${al}</xf>`:'/>'}`;
+  return zip({
+    '[Content_Types].xml':H+`<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${XL_MIME}.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels':H+`<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml':H+`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="${x(hoja)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels':H+`<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml':H+`<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC8102E"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F3F3"/></patternFill></fill>${['FFFFFF00','FFFF9900','FF00FF00'].map(c=>`<fill><patternFill patternType="solid"><fgColor rgb="${c}"/></patternFill></fill>`).join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${bor}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0,0,0)}${xf(0,1,2,'<alignment vertical="center" wrapText="1"/>')}${xf(164,0,0,'<alignment horizontal="left"/>')}${xf(4,0,0)}${xf(0,2,3)}${xf(4,2,3)}${[4,5,6].map(f=>xf(164,0,f,'<alignment horizontal="left"/>')).join('')}</cellXfs></styleSheet>`,
+    'xl/worksheets/sheet1.xml':H+`<worksheet xmlns="${M}" xmlns:r="${R}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData>${filas}</sheetData><autoFilter ref="A1:${fin}${n}"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`
+  });
+}
+// ZIP sin comprimir, que es lo que es un .xlsx por dentro
+function zip(files){
+  const enc=new TextEncoder(),out=[],cen=[];let off=0;
+  const crc=b=>{let c=-1;for(const y of b){c^=y;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0);}return(c^-1)>>>0;};
+  const le=(...v)=>new Uint8Array(v.flatMap(([n,s])=>Array.from({length:s},(_,i)=>n>>>8*i&255)));
+  for(const[nom,txt]of Object.entries(files)){
+    const nb=enc.encode(nom),b=enc.encode(txt),com=[[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc(b),4],[b.length,4],[b.length,4],[nb.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...com),nb,b);
+    cen.push(le([0x02014b50,4],[20,2],...com,[0,2],[0,2],[0,2],[0,4],[off,4]),nb);
+    off+=30+nb.length+b.length;
+  }
+  const tam=cen.reduce((s,b)=>s+b.length,0),n=Object.keys(files).length;
+  return new Blob([...out,...cen,le([0x06054b50,4],[0,2],[0,2],[n,2],[n,2],[tam,4],[off,4],[0,2])]);
 }
 
 // ─── SELECTOR CONTACTO EN PEDIDO ─────────────────────────────────────────────
@@ -1208,11 +2079,11 @@ function rellenarDesde(p){
   const sinPal=!document.getElementById('i-palr').value&&!document.getElementById('i-palz').value;
   if(sinPal){pon('i-palr',p.pal_regular);pon('i-palz',p.pal_zero);}
   pon('i-cli',p.cliente);pon('i-prov',p.proveedor);pon('i-precio',p.precio_caja);pon('i-comi',p.comision);
-  pon('i-nif',p.nif);pon('i-direnv',p.dir_entrega);pon('i-etiq',p.etiquetada);pon('i-recoge',p.recoge_cliente);
+  pon('i-nif',p.nif);pon('i-direnv',p.dir_entrega);if(p.etiquetada==='si')document.getElementById('i-etiq').checked=true;pon('i-recoge',p.recoge_cliente);
   pon('i-hrecogida',p.hora_recogida);pon('i-hentrega',p.hora_entrega);
   pon('i-alm-dias',p.alm_dias);pon('i-alm-desde',p.alm_desde);pon('i-alm-hasta',p.alm_hasta);
   if(!getLineasForm().length){renderLineas(getLineas(p));calcImporte();}
-  pintarProvs();pintarResumenes();
+  pintarProvs();pintarResumenes();revisarPrecio();
 }
 let _ultimo=null;
 function ofrecerUltimo(){
@@ -1233,7 +2104,7 @@ function duplicarPedido(id){
 }
 // En cada apartado plegado se ve lo que ya tiene apuntado
 function pintarResumenes(){
-  document.querySelectorAll('#pedov details').forEach(d=>{
+  document.querySelectorAll('#pedov details:not(#cam-det)').forEach(d=>{
     d.querySelector('summary span').textContent=[...d.querySelectorAll('.mas-in input:not([readonly]),.mas-in select:not(#i-direnv-sel)')].filter(e=>e.value)
       .map(e=>e.tagName==='SELECT'?e.selectedOptions[0].text:e.type==='date'?fd(e.value):e.value).join(' · ');
   });
@@ -1270,6 +2141,7 @@ function openPedido(id){
   document.getElementById('pedtitle').textContent=p?'Editar camión':'Nuevo camión';
   document.getElementById('delbtn').style.display=p?'':'none';
   document.getElementById('proc-track').style.display=p?'':'none';
+  document.getElementById('cam-det').style.display=p?'':'none';document.getElementById('cam-lista').innerHTML='';
   document.getElementById('i-fpedido').value=p?p.fecha_pedido||'':today();
   document.getElementById('i-fprev').value=p?p.fecha_prevista||'':'';
   document.getElementById('i-cli').value=p?p.cliente||'':'';
@@ -1293,7 +2165,7 @@ function openPedido(id){
   document.getElementById('i-fcarga').value=p?p.fecha_carga||'':'';
   document.getElementById('i-palr').value=p&&p.pal_regular?p.pal_regular:'';
   document.getElementById('i-palz').value=p&&p.pal_zero?p.pal_zero:'';
-  document.getElementById('i-etiq').value=p?p.etiquetada||'':'';
+  document.getElementById('i-etiq').checked=p?.etiquetada==='si';
   document.getElementById('i-recoge').value=p?p.recoge_cliente||'':'';
   document.getElementById('i-doc').value=p?p.documento||'':'';
   document.getElementById('i-matr').value=p?p.matriculas||'':'';
@@ -1306,7 +2178,7 @@ function openPedido(id){
   populateDireccionSelect(relCon);
   document.querySelectorAll('#pedov details').forEach(d=>{d.open=false;});
   document.querySelector('#pedov .modal').scrollTop=0;
-  cerrarConPicker();pintarProvs();pintarResumenes();ofrecerUltimo();
+  cerrarConPicker();pintarProvs();pintarResumenes();ofrecerUltimo();revisarPrecio();
   _foto=fotoForm();
 }
 
@@ -1314,7 +2186,7 @@ async function savePedido(){
   const lineasList=getLineasForm();
   const totalCajas=lineasList.reduce((s,l)=>s+(parseInt(l.cajas)||0),0);
   const obj={
-    fecha_pedido:document.getElementById('i-fpedido').value,
+    fecha_pedido:document.getElementById('i-fpedido').value||(_editPedId?'':today()),
     fecha_prevista:document.getElementById('i-fprev').value,
     cliente:document.getElementById('i-cli').value.trim(),
     nif:document.getElementById('i-nif').value.trim().toUpperCase(),
@@ -1337,7 +2209,7 @@ async function savePedido(){
     fecha_carga:document.getElementById('i-fcarga').value,
     pal_regular:parseInt(document.getElementById('i-palr').value)||0,
     pal_zero:parseInt(document.getElementById('i-palz').value)||0,
-    etiquetada:document.getElementById('i-etiq').value,
+    etiquetada:document.getElementById('i-etiq').checked?'si':'',
     recoge_cliente:document.getElementById('i-recoge').value,
     documento:document.getElementById('i-doc').value.trim(),
     matriculas:document.getElementById('i-matr').value.trim().toUpperCase(),
@@ -1346,6 +2218,14 @@ async function savePedido(){
     incidencia:document.getElementById('i-incid').value.trim(),
   };
   if(!obj.cliente){alert('Falta el cliente');document.getElementById('i-cli').focus();return;}
+  const ep=precioDelForm();
+  if(ep?.tipo){alert('❌ No se puede guardar con este precio.\n'+ep.txt);document.getElementById('i-precio').focus();return;}
+  if(ep&&!confirm('⚠️ Revisa el precio.\n'+ep.txt+'\n¿Guardar de todos modos?'))return;
+  const fr=facturaRepetida(_editPedId,obj.factura,obj.proveedor);
+  if(fr){alert('❌ Factura repetida.\n'+fr);return;}
+  const cr=camionRepetido(_editPedId,obj);
+  if(cr&&!confirm('⚠️ Puede estar repetido.\n'+cr+'\n¿Guardar de todos modos?'))return;
+  if(_rol==='pedidos')['albaran','fecha_albaran','factura','fecha_factura'].forEach(k=>delete obj[k]); // las pone el almacén
   const eid=_editPedId;
   return unaVez('Guardando...',async()=>{
     // Pedido, stock e historial se guardan juntos en la base de datos: o todo o nada
@@ -1353,7 +2233,7 @@ async function savePedido(){
     if(fallo(r)){alert('❌ No se ha podido guardar el pedido.\n'+r.__msg__);return;}
     ponFila(DB.pedidos,r);
     await recargarStock();
-    closeModal();rPedidos();rStock();rAlertas();_autoRefreshHistorial();
+    closeModal();rPedidos();rStock();rAlertas();rComisiones();_autoRefreshHistorial();
     logActividad('pedido',(eid?'Pedido actualizado':'Nuevo pedido')+': '+r.cliente+(r.cajas?' · '+r.cajas+' cajas':''));
     _autoSyncContacto(r);
     return r.id;
@@ -1382,9 +2262,10 @@ async function delPedido(id){
   await unaVez('Eliminando...',async()=>{
     const r=await sbRpc('borrar_pedido_cocacola',{p_id:id});
     if(fallo(r)){alert('❌ No se ha podido eliminar el pedido.\n'+r.__msg__);return;}
+    logActividad('pedido','Pedido eliminado: '+(DB.pedidos.find(x=>x.id===id)?.cliente||''));
     DB.pedidos=DB.pedidos.filter(x=>x.id!==id);
     await recargarStock();
-    closeModal();rPedidos();rStock();rAlertas();_autoRefreshHistorial();
+    closeModal();rPedidos();rStock();rAlertas();rComisiones();_autoRefreshHistorial();
   });
 }
 function delPedidoEdit(){if(_editPedId)delPedido(_editPedId);}
@@ -1401,7 +2282,7 @@ const WA_TXT={
 };
 const WA_SEP='━━━━━━━━━━━━━━━━━━━━━';
 
-function _waLineas(p,lang){
+function _waLineas(p,lang,tra=x=>x){
   const t=WA_TXT[lang];
   const ls=getLineas(p).filter(l=>l.producto);
   const partes=[
@@ -1438,14 +2319,14 @@ function _waLineas(p,lang){
   ls.forEach(l=>{
     const c=parseInt(l.cajas)||0;
     totalCajas+=c;
-    partes.push(`  • ${l.producto} — ${c} ${c!==1?t.cajas:t.caja}`);
+    partes.push(`  • ${lang==='en'?productoEn(tra(l.producto)):tra(l.producto)} — ${c} ${c!==1?t.cajas:t.caja}`);
   });
   if(totalCajas>0) partes.push('',`📦 *${t.tcajas}:* ${totalCajas}`);
   partes.push('',WA_SEP,`📊 *${t.estado}:* ${t.steps[getProceso(p).step]}`);
   if(p.albaran) partes.push(`📄 *${t.alb}:* ${p.albaran}`);
   if(p.factura) partes.push(`🧾 *${t.fac}:* ${p.factura}`);
   if(p.cobro) partes.push(`✅ *${t.cob}:* ${fd(p.cobro)}`);
-  if(p.notas) partes.push('',`📝 *${t.notas}:* ${p.notas}`);
+  if(p.notas) partes.push('',`📝 *${t.notas}:* ${tra(p.notas)}`);
   if(p.alm_dias||p.alm_desde){
     let alm=`🏭 *${t.alm}:*`;
     if(p.alm_dias) alm+=` ${t.dias[p.alm_dias]||p.alm_dias}`;
@@ -1464,21 +2345,39 @@ function _waCli(p){return 'c:'+(p.cliente||'').trim().toLowerCase();}
 function sendWA(id){
   const p=DB.pedidos.find(x=>x.id===id);if(!p)return;
   _waPedId=id;
-  verWA(_waIdiomas()[_waCli(p)]||localStorage.getItem(LS+'wa_lang')||'es');
+  verWA(_waIdiomas()[_waCli(p)]||localStorage.getItem(LS+'wa_lang')||LANG);
   document.getElementById('waov').style.display='flex';
 }
-function verWA(lang){
-  const p=DB.pedidos.find(x=>x.id===_waPedId);if(!p)return;
-  _waLang=lang;
-  const partes=[`🥤 *Coca-Cola*`];
-  if(lang==='both') partes.push('🇪🇸 *Español*',..._waLineas(p,'es'),'','🇬🇧 *English*',..._waLineas(p,'en'));
-  else partes.push(..._waLineas(p,lang));
-  const txt=document.getElementById('wa-txt');
-  txt.value=partes.join('\n');txt.scrollTop=0;
+let _waTocado=false,_waVez=0;
+async function verWA(lang){
+  const avisos=_waPedId==='avisos',p=avisos?{}:DB.pedidos.find(x=>x.id===_waPedId);if(!p)return;
+  _waLang=lang;_waTocado=false;
+  const vez=++_waVez,txt=document.getElementById('wa-txt'),av=document.getElementById('wa-aviso'),btn=document.getElementById('wa-enviar');
+  const idiomas=lang==='both'?['es','en']:[lang],hechas={es:new Map(),en:new Map()};
+  const pintar=()=>{
+    if(avisos){txt.value=idiomas.map(textoAvisos).join('\n\n');return;}
+    const t=i=>_waLineas(p,i,x=>hechas[i].get(x)||x);
+    txt.value=(lang==='both'?['🥤 *Coca-Cola*','🇪🇸 *Español*',...t('es'),'','🇬🇧 *English*',...t('en')]:['🥤 *Coca-Cola*',...t(lang)]).join('\n');
+  };
+  const avisar=m=>{av.textContent=m;av.style.display=m?'':'none';};
+  pintar();txt.scrollTop=0;btn.disabled=false;avisar('');
   document.querySelectorAll('#waov [data-wa-lang]').forEach(b=>{b.classList.toggle('p',b.dataset.waLang===lang);b.setAttribute('aria-pressed',b.dataset.waLang===lang);});
-  document.getElementById('wa-aviso').style.display=lang!=='es'&&(p.notas||getLineas(p).some(l=>l.extra))?'':'none';
+  const libres=[p.notas,...getLineas(p).filter(l=>l.extra).map(l=>l.producto)].filter(Boolean);
+  const pend=idiomas.flatMap(i=>libres.filter(x=>esIngles(x)!==(i==='en')).map(x=>[i,x]));
+  if(!pend.length)return;
+  avisar('Traduciendo la nota...');btn.disabled=true;
+  const res=await Promise.all(pend.map(async([i,x])=>[i,x,await traducir(x,i)]));
+  if(vez!==_waVez)return; // ya se ha elegido otro idioma u otro camión
+  res.forEach(([i,x,r])=>{if(r)hechas[i].set(x,r);});
+  btn.disabled=false;
+  if(!_waTocado)pintar();
+  avisar(_waTocado||res.some(x=>!x[2])?'⚠️ La nota no se ha podido traducir. Cámbiala aquí abajo antes de enviar.':'✅ Nota traducida. Dale un vistazo antes de enviar.');
 }
 function enviarWA(){
+  if(_waPedId==='avisos'){
+    try{localStorage.setItem(LS+'wa_avisos',_waLang);}catch{}
+    const t=document.getElementById('wa-txt').value;closeModal();window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');return;
+  }
   const p=DB.pedidos.find(x=>x.id===_waPedId);if(!p)return;
   try{localStorage.setItem(LS+'wa_lang',_waLang);localStorage.setItem(LS+'wa_idiomas',JSON.stringify({..._waIdiomas(),[_waCli(p)]:_waLang}));}catch{}
   const texto=document.getElementById('wa-txt').value;
@@ -1504,7 +2403,7 @@ function _autoRefreshHistorial(){
 }
 
 // ─── STOCK ───────────────────────────────────────────────────────────────────
-function stockLevel(s){if(s.cajas<=0)return 'crit';if(s.cajas<=s.cajas_min)return 'low';return 'ok';}
+function stockLevel(s){if(!contado(s))return 'low';const n=libre(s);if(n<=0)return 'crit';if(n<=s.cajas_min)return 'low';return 'ok';}
 const lvlIco={ok:'🟢',low:'🟡',crit:'🔴'};
 const lvlTxt={ok:'Suficiente',low:'Stock bajo',crit:'Stock crítico'};
 const lvlColor={ok:'var(--ok-txt)',low:'var(--wn-txt)',crit:'var(--al-txt)'};
@@ -1522,18 +2421,17 @@ function rStock(){
   // Métricas por gama
   const mgrid=document.getElementById('mstock');
   if(mgrid){
-    const resumen={};
-    DB.stock.forEach(s=>{const g=s.gama||'Sin categoría';resumen[g]=(resumen[g]||0)+s.cajas;});
-    const totalGeneral=DB.stock.reduce((a,s)=>a+s.cajas,0);
-    mgrid.innerHTML=`<div class="mc"><div class="mc-l">Total cajas</div><div class="mc-v" style="color:var(--pri)">${totalGeneral}</div></div>`
-      +Object.entries(resumen).map(([g,c])=>`<div class="mc"><div class="mc-l">${esc(g)}</div><div class="mc-v">${c}</div></div>`).join('');
+    // Regular y Zero en total; debajo, cada uno con y sin etiqueta
+    const suma=re=>DB.stock.filter(s=>contado(s)&&re.test(s.producto)).reduce((a,s)=>a+libre(s),0);
+    mgrid.innerHTML=[['Palets libres',suma(/./)],['Regular',suma(/regular/i)],['Zero',suma(/zero/i)]].map(([l,c],i)=>`<div class="mc"><div class="mc-l">${l}</div><div class="mc-v"${i?'':' style="color:var(--pri)"'}>${c}</div></div>`).join('');
   }
 
   const rows=DB.stock.filter(s=>{
     if(fg&&(s.gama||'Sin categoría')!==fg)return false;
     if(!q)return true;
     return[s.producto,s.gama,s.lote,s.referencia].some(v=>(v||'').toLowerCase().includes(q));
-  });
+  }).sort((a,b)=>a.producto.localeCompare(b.producto,'es'));
+  rEntradas();
 
   document.getElementById('sgrid').innerHTML=rows.length?rows.map(s=>{
     const lv=stockLevel(s);
@@ -1541,8 +2439,12 @@ function rStock(){
     return `<div class="scard ${lv}">
       <div class="scard-name">${esc(s.producto||'—')}${s.codigo?` <span style="font-size:11px;background:#6a3080;color:#fff;padding:1px 6px;border-radius:10px;font-weight:600;vertical-align:middle">#${esc(s.codigo)}</span>`:''}</div>
       <div class="scard-gama">${esc(s.gama||'Sin categoría')}</div>
-      <div class="scard-cajas" style="color:${lvlColor[lv]}">${esc(s.cajas)}</div>
-      <div class="scard-min">${lvlIco[lv]} ${lvlTxt[lv]} · Mín: ${s.cajas_min} cajas</div>
+      ${contado(s)?`<div class="scard-cajas" style="color:${lvlColor[lv]}">${libre(s)}</div>
+      <div class="scard-min">${lvlIco[lv]} palets libres · ${lvlTxt[lv]} · Mín: ${s.cajas_min} palets</div>
+      <div style="font-size:12px;margin-top:6px">🏭 <span>En el almacén: ${s.cajas}</span></div>`:`<div class="scard-cajas" style="color:var(--txt2)">—</div>
+      <div class="scard-min">Sin contar todavía. Pulsa «Editar» y pon cuántos palets hay.</div>`}
+      ${s.tipo?`<div style="font-size:12px;margin-top:2px">🔒 <span>Reservado en pedidos: ${reservado(s.tipo)}</span></div>`:''}
+      ${(n=>n?`<div style="font-size:12px;color:var(--ok-txt);font-weight:600;margin-top:4px">📥 +${n} previstas</div>`:'')(porLlegar().filter(e=>e.stock_id===s.id).reduce((a,e)=>a+e.cajas,0))}
       <div style="font-size:11px;color:#777;margin-top:6px;line-height:1.8">
         ${s.lote?`<div>🏷 <strong>Lote:</strong> ${esc(s.lote)}</div>`:''}
         ${s.referencia?`<div>🔖 <strong>Ref:</strong> ${esc(s.referencia)}</div>`:''}
@@ -1592,7 +2494,7 @@ async function saveStock(){
     if(fallo(r)){alert('❌ No se ha podido guardar el producto.\n'+r.__msg__);return;}
     if(eid&&delta!==0){
       const m=await sbRpc('mover_stock_cocacola',{p_stock:eid,p_tipo:delta>0?'entrada':'salida',p_cajas:Math.abs(delta),p_fecha:today(),p_ref:'Ajuste manual',p_notas:obj.producto});
-      if(fallo(m))alert('⚠️ La ficha se ha guardado, pero el cambio de cajas no.\n'+m.__msg__);
+      if(fallo(m))alert('⚠️ La ficha se ha guardado, pero el cambio de palets no.\n'+m.__msg__);
     }
     ponFila(DB.stock,r);
     await recargarStock();
@@ -1629,9 +2531,9 @@ function _openMovimiento(stockId,tipo){
 }
 async function saveMovimiento(){
   const cajas=parseInt(document.getElementById('i-movcajas').value)||0;
-  if(cajas<=0){alert('Introduce el número de cajas');return;}
+  if(cajas<=0){alert('Introduce el número de palets');return;}
   const s=DB.stock.find(x=>x.id===_movStkId);if(!s)return;
-  if(_movTipo==='salida'&&cajas>s.cajas){if(!confirm(`Solo hay ${s.cajas} cajas disponibles. ¿Continuar?`))return;}
+  if(_movTipo==='salida'&&cajas>s.cajas){if(!confirm(`Solo hay ${s.cajas} palets disponibles. ¿Continuar?`))return;}
   const tipo=_movTipo,ref=document.getElementById('i-movref').value.trim();
   await unaVez('Actualizando stock...',async()=>{
     const r=await sbRpc('mover_stock_cocacola',{p_stock:s.id,p_tipo:tipo,p_cajas:cajas,p_fecha:document.getElementById('i-movfecha').value||today(),p_ref:ref,p_notas:document.getElementById('i-movnotas').value.trim()});
@@ -1639,12 +2541,25 @@ async function saveMovimiento(){
     ponFila(DB.stock,r);
     await recargarStock();
     closeModal();rStock();rAlertas();_autoRefreshHistorial();
-    logActividad('movimiento',(tipo==='entrada'?'📥 Entrada':'📤 Salida')+' de '+s.producto+': '+cajas+' cajas'+(ref?' ('+ref+')':''));
+    logActividad('movimiento',(tipo==='entrada'?'📥 Entrada':'📤 Salida')+' de '+s.producto+': '+cajas+' palets'+(ref?' ('+ref+')':''));
   });
 }
 
 // ─── IA FACTURA ──────────────────────────────────────────────────────────────
 let _iaLines=[];
+const esPDF=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+const IA_MODELO='qwen/qwen3.8-27b'; // si Groq lo retira, el que haya con visión en console.groq.com/docs/vision
+async function iaLeer(file,prompt){
+  if(esPDF(file))throw new Error('La IA solo lee fotos y capturas, no PDF.');
+  const a=await leerArchivo(file);
+  let r;
+  try{r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+getGeminiKey()},signal:AbortSignal.timeout(45000),
+    body:JSON.stringify({model:IA_MODELO,messages:[{role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+a.datos}}]}],temperature:0,max_completion_tokens:2048,reasoning_effort:'none',response_format:{type:'json_object'}})});}
+  catch{throw new Error('No se ha podido conectar con la IA.');}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error?.message||'Error '+r.status);
+  try{return JSON.parse(d.choices[0].message.content.match(/\{[\s\S]*\}/)[0]);}catch{throw new Error('La IA no ha devuelto datos que se puedan leer.');}
+}
 function getGeminiKey(){return localStorage.getItem(LS+'groq_key')||'';}
 function openIA(){
   document.getElementById('iaov').style.display='flex';
@@ -1671,66 +2586,27 @@ async function analizarFactura(){
   const GEMINI_KEY=getGeminiKey();
   if(!GEMINI_KEY){alert('Introduce la clave de Groq en ⚙️ Ajustes primero');return;}
   const file=document.getElementById('ia-img').files[0];
-  if(!file){alert('Selecciona un archivo (PDF, foto o captura)');return;}
+  if(!file){alert('Selecciona una foto o una captura');return;}
   document.getElementById('ia-status').textContent='🔍 Analizando con IA...';
   document.getElementById('ia-anabtn').disabled=true;
   document.getElementById('ia-result').style.display='none';
   document.getElementById('ia-apply').style.display='none';
   const productosConocidos=DB.stock.map(s=>s.producto).join(', ');
   const prompt=`Eres un asistente que extrae datos de facturas de proveedores de bebidas.
-Analiza la factura y devuelve ÚNICAMENTE un array JSON (sin texto extra, sin markdown, sin bloques de código) con este formato:
-[{"producto":"nombre","cajas":0,"lote":"","referencia":"","caducidad":""}]
+Analiza la factura y devuelve solo un objeto JSON con este formato:
+{"lineas":[{"producto":"nombre","palets":0,"lote":"","referencia":"","caducidad":""}]}
 Reglas:
-- "cajas": número entero de unidades/cajas entregadas (busca cantidades, unidades, bultos, uds)
+- "palets": número entero de palets entregados de ese producto. Si la factura no dice los palets, pon 0. No pongas cajas ni unidades.
 - "lote": número de lote si aparece, si no ""
 - "referencia": código de artículo o referencia si aparece, si no ""
 - "caducidad": fecha de caducidad en formato YYYY-MM-DD si aparece, si no ""
 Productos que tenemos en stock (intenta hacer coincidir el nombre exacto si es posible): ${productosConocidos}
 Si el nombre no coincide, usa el nombre tal como aparece en la factura.`;
-  const isPDF=file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf');
-  let b64;
-  if(isPDF){
-    b64=await new Promise(res=>{const r=new FileReader();r.onload=e=>res(e.target.result.split(',')[1]);r.readAsDataURL(file);});
-  } else {
-    // Comprimir imagen a máx 1024px para reducir tamaño
-    b64=await new Promise(res=>{
-      const img=new Image();
-      const url=URL.createObjectURL(file);
-      img.onload=()=>{
-        let{width,height}=img;
-        const max=1024;
-        if(width>max||height>max){const r=Math.min(max/width,max/height);width=Math.round(width*r);height=Math.round(height*r);}
-        const cv=document.createElement('canvas');cv.width=width;cv.height=height;
-        cv.getContext('2d').drawImage(img,0,0,width,height);
-        URL.revokeObjectURL(url);
-        res(cv.toDataURL('image/jpeg',0.85).split(',')[1]);
-      };
-      img.src=url;
-    });
-  }
   try{
-    const messages=[{role:'user',content:[
-      {type:'text',text:prompt},
-      {type:'image_url',image_url:{url:`data:image/jpeg;base64,${b64}`}}
-    ]}];
-    const resp=await fetch('https://api.groq.com/openai/v1/chat/completions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+GEMINI_KEY},
-      body:JSON.stringify({model:'llama-3.2-11b-vision-preview',messages,max_tokens:1024})
-    });
-    const data=await resp.json();
-    if(!resp.ok)throw new Error(data.error?.message||'Error '+resp.status);
-    const raw=(data.choices?.[0]?.message?.content||'').trim();
-    const match=raw.match(/\[[\s\S]*\]/);
-    if(!match)throw new Error('La IA no devolvió un JSON válido');
-    _iaLines=JSON.parse(match[0]);
+    const d=await iaLeer(file,prompt);
+    _iaLines=(Array.isArray(d.lineas)?d.lineas:[]).map(l=>({...l,cajas:l.palets}));
     renderIAResult();
-  }catch(e){
-    if(e.message==='Failed to fetch')
-      document.getElementById('ia-status').innerHTML='❌ No se pudo conectar. Comprueba tu conexión a internet.';
-    else
-      document.getElementById('ia-status').textContent='❌ Error: '+e.message;
-  }
+  }catch(e){document.getElementById('ia-status').textContent='❌ '+e.message;}
   document.getElementById('ia-anabtn').disabled=false;
 }
 function renderIAResult(){
@@ -1752,7 +2628,7 @@ function renderIAResult(){
     <thead><tr style="background:#f6f1f1;font-size:0.8rem">
       <th style="padding:5px 6px;text-align:left">✓</th>
       <th style="padding:5px 6px;text-align:left">Producto</th>
-      <th style="padding:5px 4px;text-align:center">Cajas</th>
+      <th style="padding:5px 4px;text-align:center">Palets</th>
       <th style="padding:5px 4px;text-align:left">Lote</th>
       <th style="padding:5px 4px;text-align:left">Ref</th>
       <th style="padding:5px 4px;text-align:left">Caducidad</th>
@@ -1854,13 +2730,13 @@ function rHistorial(){
   document.getElementById('hresumen').innerHTML=rows.length?`
     <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
       <div style="background:#eef6ea;border:1px solid #b8dba0;border-radius:8px;padding:8px 16px;font-size:13px;color:#2d5a22">
-        📥 <strong>${totalEnt}</strong> cajas entrada
+        📥 <strong>${totalEnt}</strong> palets entrada
       </div>
       <div style="background:#fdf0ee;border:1px solid #f0b0a0;border-radius:8px;padding:8px 16px;font-size:13px;color:#7a2a1e">
-        📤 <strong>${totalSal}</strong> cajas salida
+        📤 <strong>${totalSal}</strong> palets salida
       </div>
       <div style="background:${bal>=0?'#eef6ea':'#fdf0ee'};border:1px solid ${bal>=0?'#b8dba0':'#f0b0a0'};border-radius:8px;padding:8px 16px;font-size:13px;color:${bal>=0?'#2d5a22':'#7a2a1e'}">
-        ${bal>=0?'▲':'▼'} Balance: <strong>${bal>=0?'+':''}${bal}</strong> cajas
+        ${bal>=0?'▲':'▼'} Balance: <strong>${bal>=0?'+':''}${bal}</strong> palets
       </div>
       <div style="background:var(--sur);border:1px solid var(--brd);border-radius:8px;padding:8px 16px;font-size:13px;color:var(--txt2)">
         ${rows.length} movimiento${rows.length!==1?'s':''}
@@ -1872,7 +2748,7 @@ function rHistorial(){
   const chkCol=_hSelMode?`<th style="width:32px"><input type="checkbox" id="hchk-all" onchange="document.querySelectorAll('.hchk').forEach(c=>c.checked=this.checked);_actualizarContadorSel()"></th>`:'';
   el.innerHTML=`<div class="tw"><table>
     <thead><tr>
-      ${chkCol}<th>Fecha</th><th>Tipo</th><th>Producto</th><th style="text-align:center">Cajas</th><th>Cliente / Referencia</th>
+      ${chkCol}<th>Fecha</th><th>Tipo</th><th>Producto</th><th style="text-align:center">Palets</th><th>Cliente / Referencia</th>
     </tr></thead>
     <tbody>${rows.map(m=>{
       const s=DB.stock.find(x=>x.id===m.stock_id);
@@ -1941,54 +2817,43 @@ async function limpiarDuplicados(){
 }
 
 // ─── ALERTAS ─────────────────────────────────────────────────────────────────
-function getAlertCount(){
-  return DB.stock.filter(s=>s.cajas<=s.cajas_min).length+DB.pedidos.filter(p=>getProceso(p).step<5).length;
-}
+// Un aviso por cada camión al que ya le toca algo, más el stock bajo mínimo
+// Solo lo abierto de este mes y lo que le toca a cada uno. El stock avisa cuando el producto ya se ha usado alguna vez.
+function stockBajo(){return _rol==='pedidos'?[]:DB.stock.filter(s=>contado(s)&&libre(s)<=s.cajas_min);}
+function pedidosConAviso(){return DB.pedidos.filter(p=>mesDe(p)===esteMes()&&leToca(p)&&avisoDe(p));}
+function getAlertCount(){return stockBajo().length+entradasTarde().length+pedidosConAviso().length;}
 function updateAlertBadge(){
   const cnt=getAlertCount();
-  const el=document.getElementById('acnt');
-  if(el){el.textContent=cnt;el.style.display=cnt?'':'none';}
+  for(const id of['acnt','acnt-m']){const el=document.getElementById(id);if(el){el.textContent=cnt;el.style.display=cnt?'':'none';}}
+}
+// Los mismos apartados salen en la página y en el mensaje de WhatsApp
+function apartadosAvisos(){
+  const ped=pedidosConAviso().map(p=>({p,a:avisoDe(p)})).sort((x,y)=>grupoDe(x.p)-grupoDe(y.p)||(diaPlanning(x.p)||'9999').localeCompare(diaPlanning(y.p)||'9999'));
+  return[['⚠️ Urgente','ped',ped.filter(x=>x.a.urg)],['🚚 Por servir','ped',ped.filter(x=>!x.a.urg&&grupoDe(x.p)<=2)],['📦 Falta la factura','ped',ped.filter(x=>!x.a.urg&&grupoDe(x.p)===3)],['🧾 Falta cobrar','ped',ped.filter(x=>!x.a.urg&&grupoDe(x.p)===4)],
+    ['📥 Entradas que ya debían haber llegado','ent',entradasTarde()],['📉 Stock bajo mínimo','stk',stockBajo()]].filter(x=>x[2].length);
 }
 function rAlertas(){
   updateAlertBadge();
-  const stockBajo=DB.stock.filter(s=>s.cajas<=s.cajas_min);
-  const p1=DB.pedidos.filter(p=>getProceso(p).step===1);
-  const p2=DB.pedidos.filter(p=>getProceso(p).step===2);
-  const p3=DB.pedidos.filter(p=>getProceso(p).step===3);
-  const p4=DB.pedidos.filter(p=>getProceso(p).step===4);
-  let html='';
-  if(stockBajo.length){
-    html+=`<div class="sec-title">⚠️ Stock bajo mínimo (${stockBajo.length})</div>`;
-    html+=stockBajo.map(s=>`<div class="alert-item urg"><div style="flex:1"><strong>${esc(s.producto)}</strong><div style="font-size:11px;color:var(--al-txt)">${esc(s.cajas)} cajas · Mínimo: ${s.cajas_min}</div></div><button class="btn sm entrada" onclick="openMovimiento(${s.id},'entrada')">+ Entrada</button></div>`).join('');
-  }
-  if(p1.length){
-    html+=`<div class="sec-title" style="margin-top:${html?'16px':'0'}">📋 Nuevos pedidos sin confirmar (${p1.length})</div>`;
-    html+=p1.map(p=>`<div class="alert-item urg"><div style="flex:1"><strong>${esc(p.cliente||'—')}</strong><div style="font-size:11px;color:var(--txt2)">${fd(p.fecha_pedido)} · ${lineasTotalCajas(p)} cajas</div></div><button class="btn sm" onclick="openPedido(${p.id})">✏️</button></div>`).join('');
-  }
-  if(p2.length){
-    html+=`<div class="sec-title" style="margin-top:16px">⏳ Pendientes de servir (${p2.length})</div>`;
-    html+=p2.map(p=>`<div class="alert-item wn"><div style="flex:1"><strong>${esc(p.cliente||'—')}</strong><div style="font-size:11px;color:var(--txt2)">${p.fecha_prevista?'Prevista: '+fd(p.fecha_prevista):''} · ${lineasTotalCajas(p)} cajas</div></div><button class="btn sm" onclick="openPedido(${p.id})">✏️</button></div>`).join('');
-  }
-  if(p3.length){
-    html+=`<div class="sec-title" style="margin-top:16px">📦 Pendientes de factura (${p3.length})</div>`;
-    html+=p3.map(p=>`<div class="alert-item"><div style="flex:1"><strong>${esc(p.cliente||'—')}</strong><div style="font-size:11px;color:var(--txt2)">${fd(p.fecha_pedido)} · ${lineasTotalCajas(p)} cajas</div></div><button class="btn sm" onclick="openPedido(${p.id})">✏️</button></div>`).join('');
-  }
-  if(p4.length){
-    html+=`<div class="sec-title" style="margin-top:16px">🧾 Pendientes de cobro (${p4.length})</div>`;
-    html+=p4.map(p=>`<div class="alert-item"><div style="flex:1"><strong>${esc(p.cliente||'—')}</strong> · Fra: ${esc(p.factura||'—')}${p.importe?` · ${p.importe.toLocaleString('es-ES')} €`:''}<div style="font-size:11px;color:var(--txt2)">${fd(p.fecha_pedido)}</div></div><button class="btn sm ok" onclick="markCobrado(${p.id})">✅ Cobrado</button><button class="btn sm" onclick="openPedido(${p.id})">✏️</button></div>`).join('');
-  }
-  if(!html)html=`<div class="empty">✅ Todo al día — sin alertas pendientes</div>`;
-  document.getElementById('acontent').innerHTML=html;
+  const pinta={
+    ped:({p,a})=>`<div class="alert-item${a.urg?' urg':' wn'}" style="flex-wrap:wrap"><div style="flex:1;min-width:200px"><strong>${esc(p.cliente||'—')}</strong><div style="font-size:12px;color:var(--${a.urg?'al':'txt2'}${a.urg?'-txt':''})">${esc(a.txt)}</div><div style="font-size:11px;color:var(--txt2)">${[fd(diaPlanning(p)),camionProducto(p),p.factura?'Fra. '+esc(p.factura):'',esc(p.proveedor||'')].filter(Boolean).join(' · ')}</div></div><div class="pasos">${botonPaso(p)}<button class="btn sm no-alm" onclick="openPedido(${p.id})" title="Editar">✏️</button></div></div>`,
+    ent:e=>`<div class="alert-item"><div style="flex:1"><strong>${esc(nomStock(e.stock_id))}</strong><div style="font-size:11px;color:var(--al-txt)">${e.cajas} palets · ${fd(e.fecha)}</div></div><button class="btn sm paso ok" onclick="recibirEntrada(${e.id})">✅ Ha llegado</button></div>`,
+    stk:s=>`<div class="alert-item"><div style="flex:1"><strong>${esc(s.producto)}</strong><div style="font-size:11px;color:var(--al-txt)">${libre(s)} palets libres · Mínimo: ${s.cajas_min}</div></div><button class="btn sm entrada" onclick="openMovimiento(${s.id},'entrada')">+ Entrada</button></div>`
+  };
+  const l=apartadosAvisos();
+  document.getElementById('acontent').innerHTML=l.length?'<button class="btn wa" style="height:42px;margin-bottom:14px" onclick="avisosWA()">💬 Enviar estos avisos por WhatsApp</button>'+l.map(([t,k,f],i)=>`<div class="sec-title" style="margin-top:${i?'16px':'0'}">${t} (${f.length})</div>`+f.map(pinta[k]).join('')).join(''):`<div class="empty">✅ Todo al día este mes</div>`;
 }
-async function markCobrado(id){
-  const p=DB.pedidos.find(x=>x.id===id);
-  if(!confirm(`¿Marcar como cobrado hoy el camión de ${p?.cliente||'este cliente'}?`))return;
-  await unaVez('Actualizando...',async()=>{
-    const r=await sbUpdate(T_PED,id,{cobro:today()});
-    if(fallo(r)){alert('❌ No se ha podido marcar como cobrado.\n'+r.__msg__);return;}
-    ponFila(DB.pedidos,r);rPedidos();rAlertas();
-  });
+// Sin precios ni comisiones. Se elige el chat al abrir WhatsApp: el número fijo de Ajustes puede ser el de un proveedor.
+function textoAvisos(lang){
+  const T=lang==='en'?enIngles:x=>x;
+  const linea={
+    ped:({p,a})=>[p.cliente||'—',`${p.pal_regular||0}+${p.pal_zero||0}${p.etiquetada==='si'?' '+T('ETIQ'):''}`,fd(diaPlanning(p)),p.factura].filter(Boolean).join(' · ')+'\n   '+T(a.txt),
+    ent:e=>`${T(nomStock(e.stock_id))} · ${T(e.cajas+' palets')} · ${fd(e.fecha)}`,
+    stk:s=>`${T(s.producto)} · ${T(libre(s)+' palets libres')}`
+  };
+  return[`🔔 *${T('Avisos')} Coca-Cola · ${fd(today())}*`,...apartadosAvisos().map(([t,k,f])=>`\n*${T(t)} (${f.length})*\n`+f.map(x=>'• '+linea[k](x)).join('\n'))].join('\n');
 }
+function avisosWA(){_waPedId='avisos';verWA(localStorage.getItem(LS+'wa_avisos')||LANG);document.getElementById('waov').style.display='flex';}
+function markCobrado(id){rapido(id,'cobro');}
 
 // ─── CONTACTOS ───────────────────────────────────────────────────────────────
 function rContactos(){
@@ -2239,13 +3104,8 @@ let _rtWs=null,_rtHb=null,_rtRec=null,_rtN=0,_rtTopic='',_rtEspera=null;
 function _rtSend(o){if(_rtWs&&_rtWs.readyState===1)_rtWs.send(JSON.stringify({...o,ref:String(++_rtN)}));}
 function avisarCambio(){if(_rtTopic)_rtSend({topic:_rtTopic,event:'broadcast',payload:{type:'broadcast',event:'cambio',payload:{}}});}
 
-async function initRealtime(){
+function initRealtime(){
   if(_rtRec){clearTimeout(_rtRec);_rtRec=null;}
-  if(!_rtTopic){
-    if(!window.crypto?.subtle)return; // sin tiempo real: queda la actualización de cada minuto
-    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('canal:'+_clave));
-    _rtTopic='realtime:cc-'+[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  }
   if(_rtWs){const v=_rtWs;_rtWs=null;v.close();}
   clearInterval(_rtHb);
   let ws;
@@ -2280,9 +3140,26 @@ function openSettings(){
   document.getElementById('i-waphone').value=getWAPhone();
   document.getElementById('i-claudekey').value=getGeminiKey();
   document.getElementById('i-editpin').value=getEditPin();
+  for(const[id,k]of[['a-etiq','precio_etiq'],['a-sin','precio_sin'],['a-margen','margen']])document.getElementById(id).value=PRECIOS[k];
+  if(_rol==='todo')pintarEnlaces();
   document.getElementById('setov').style.display='flex';
 }
-function saveSettings(){
+async function pintarEnlaces(){
+  const el=document.getElementById('a-enlaces'),r=await sbRpc('enlaces_cocacola');
+  if(fallo(r)){el.textContent=r.__msg__;return;}
+  const base=location.origin+location.pathname+'#k=';
+  el.innerHTML=['almacen','pedidos','todo'].map(rol=>{const e=r.find(x=>x.rol===rol);return e?`<div class="enlace-fila"><span>${ROLES[rol]}</span><button class="btn sm" onclick="copiarEnlace('${esc(base+e.clave)}')">🔗 Copiar</button></div>`:'';}).join('');
+}
+async function saveSettings(){
+  if(_rol==='todo'){
+    const n=id=>parseFloat(document.getElementById(id).value)||0,nuevo={precio_etiq:n('a-etiq'),precio_sin:n('a-sin'),margen:n('a-margen')};
+    if(Object.values(nuevo).some(v=>v<=0)){alert('Pon los dos precios fijos y la diferencia que avisa.');return;}
+    if(Object.keys(nuevo).some(k=>nuevo[k]!==+PRECIOS[k])){
+      const r=await sbUpdate(T_AJU,1,nuevo);
+      if(fallo(r)){alert('❌ No se ha podido guardar.\n'+r.__msg__);return;}
+      PRECIOS=r;
+    }
+  }
   const val=(document.getElementById('i-waphone').value||'').trim().replace(/\D/g,'');
   if(val)localStorage.setItem(LS+'wa_phone',val);else localStorage.removeItem(LS+'wa_phone');
   const ck=(document.getElementById('i-claudekey').value||'').trim();
@@ -2302,19 +3179,27 @@ async function refreshData(manual=false){
   _lastRefresh=now;
   const btn=document.getElementById('refresh-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
-  const[ped,stk,mov,con]=await Promise.all([
-    sbGet(T_PED),
+  const[ped,stk,mov,con,ent,cie,aju,jus]=await Promise.all([
+    sbGet(_rol==='almacen'?'rpc/pedidos_almacen_cocacola':T_PED),
     sbGet(T_STK),
     sbGet(T_MOV),
-    sbGet(T_CON)
+    sbGet(T_CON),
+    sbGet(T_ENT),
+    _rol==='todo'?sbGet(T_CIE):[],
+    sbGet(T_AJU),
+    sbGet(T_JUS,JUS_COLS)
   ]);
-  if(con&&!con.length&&DB.contactos.length&&await sbRpc('tiene_enlace_cocacola')===false){mostrarAviso('Este enlace ya no es válido. Pide el enlace nuevo.');return;}
+  if(stk&&!stk.length&&DB.stock.length&&await sbRpc('acceso_cocacola')===null){mostrarAviso('Este enlace ya no es válido. Pide el enlace nuevo.');return;}
   if(ped)DB.pedidos=ped;
   if(stk)DB.stock=stk;
   if(mov)DB.movimientos=mov;
   if(con)DB.contactos=con;
-  document.getElementById('sin-datos').style.display=ped&&stk&&mov&&con?'none':'block';
-  rPedidos();rStock();rAlertas();rContactos();updateAlertBadge();
+  if(ent)DB.entradas=ent;
+  if(cie)DB.cierres=cie;
+  if(jus)DB.justificantes=jus;
+  if(aju&&aju[0])PRECIOS=aju[0];
+  document.getElementById('sin-datos').style.display=ped&&stk&&mov&&con&&ent&&cie&&aju&&jus?'none':'block';
+  rPedidos();rStock();rAlertas();rContactos();rComisiones();updateAlertBadge();
   if(document.getElementById('page-historial')?.classList.contains('on'))rHistorial();
   if(btn){btn.textContent='🔄';btn.disabled=false;}
 }
