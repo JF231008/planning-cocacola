@@ -367,7 +367,7 @@ label.btn{cursor:pointer}
       <button class="nav-btn on" onclick="showPage('planning')" id="nb-planning">🚛 Planning</button>
       <button class="nav-btn no-alm" onclick="showPage('pedidos')" id="nb-pedidos">📋 Pedidos</button>
       <button class="nav-btn no-ped" onclick="showPage('stock')" id="nb-stock">📦 Stock</button>
-      <button class="nav-btn no-alm no-ped" onclick="showPage('comisiones')" id="nb-comisiones">💶 Comisiones</button>
+      <button class="nav-btn no-ped" onclick="showPage('comisiones')" id="nb-comisiones">💶 Comisiones</button>
       <button class="nav-btn" onclick="showPage('alertas')" id="nb-alertas">🔔 Alertas <span class="cnt" id="acnt" style="display:none"></span></button>
       <button class="nav-btn no-ped" onclick="showPage('historial')" id="nb-historial">📜 Historial</button>
       <button class="nav-btn no-alm" onclick="showPage('contactos')" id="nb-contactos">👥 Contactos</button>
@@ -408,7 +408,7 @@ label.btn{cursor:pointer}
     <div class="sin-mes">🚛 Sin camiones este mes</div>
     <div class="tw con-datos">
       <table>
-        <thead><tr><th>Día</th><th>Cliente / Origen</th><th>Producto</th><th>Estado</th><th>Siguiente paso</th><th>Matrículas</th><th>Factura / Doc.</th><th>Carga</th><th>F. pedido</th><th style="text-align:right">Precio</th><th class="no-alm" style="text-align:right">Comisión</th><th></th></tr></thead>
+        <thead><tr><th>Día</th><th>Cliente / Origen</th><th>Producto</th><th>Estado</th><th>Siguiente paso</th><th>Matrículas</th><th>Factura / Doc.</th><th>Carga</th><th>F. pedido</th><th style="text-align:right">Precio</th><th style="text-align:right">Comisión</th><th></th></tr></thead>
         <tbody id="pltbody"></tbody>
       </table>
     </div>
@@ -539,7 +539,7 @@ label.btn{cursor:pointer}
     <button class="bnav-btn on" onclick="showPage('planning')" id="bn-planning"><span class="bico">🚛</span><span class="blbl">Planning</span></button>
     <button class="bnav-btn no-alm" onclick="showPage('pedidos')" id="bn-pedidos"><span class="bico">📋</span><span class="blbl">Pedidos</span></button>
     <button class="bnav-btn no-ped" onclick="showPage('stock')" id="bn-stock"><span class="bico">📦</span><span class="blbl">Stock</span></button>
-    <button class="bnav-btn no-alm no-ped" onclick="showPage('comisiones')" id="bn-comisiones"><span class="bico">💶</span><span class="blbl">Comisión</span></button>
+    <button class="bnav-btn no-ped" onclick="showPage('comisiones')" id="bn-comisiones"><span class="bico">💶</span><span class="blbl">Comisión</span></button>
     <button class="bnav-btn" onclick="showPage('alertas')" id="bn-alertas"><span class="bico" style="position:relative">🔔<span class="cnt cnt-m" id="acnt-m" style="display:none"></span></span><span class="blbl">Alertas</span></button>
     <button class="bnav-btn no-ped" onclick="showPage('historial')" id="bn-historial"><span class="bico">📜</span><span class="blbl">Historial</span></button>
     <button class="bnav-btn no-alm" onclick="showPage('contactos')" id="bn-contactos"><span class="bico">👥</span><span class="blbl">Contactos</span></button>
@@ -874,7 +874,7 @@ Cajas por producto (salen en el WhatsApp)=Cases per product (included in the Wha
 Eliminar=Delete|Cancelar=Cancel|Guardar y WhatsApp=Save and WhatsApp|Guardar=Save|Editar camión=Edit truck|Nuevo camión (copia)=New truck (copy)|Cerrar=Close|Editar=Edit|Duplicar camión=Duplicate truck|Duplicar=Duplicate
 Sacar Excel=Export Excel|¿Para quién es=Who is it for|Para el proveedor (comparar facturas)=For the supplier (compare invoices)|Interno, con todo=Internal, everything|Proveedor=Supplier|Idioma=Language|Cargados desde=Loaded from
 Solo los que ya tienen factura=Only those already invoiced|Incluir el precio por caja=Include price per case|Incluir la fecha de cobro=Include payment date|Compartir=Share|Descargar=Download
-No lleva comisiones, incidencias ni notas internas=No commissions, issues or internal notes included|Lleva comisiones e incidencias: es solo para vosotros=Includes commissions and issues: internal use only|No hay camiones con estos filtros=No trucks match these filters
+Sin comisión=No commission|No lleva comisiones, incidencias ni notas internas=No commissions, issues or internal notes included|Lleva comisiones e incidencias: es solo para vosotros=Includes commissions and issues: internal use only|No hay camiones con estos filtros=No trucks match these filters
 Nombre del producto=Product name|Ej: Coca-Cola Original=E.g. Coca-Cola Original|Código de producto=Product code|Ej: 01=E.g. 01|Gama / Categoría=Range / Category|Ej: Refrescos=E.g. Soft drinks|Refrescos=Soft drinks|Stock actual (palets)=Current stock (pallets)|Mínimo de alerta (palets)=Alert minimum (pallets)|Nº Lote=Batch no.|Ej: L-2026-001=E.g. L-2026-001|Referencia / Ítem=Reference / Item|Ej: CC-ORG-001=E.g. CC-ORG-001|Caducidad=Expiry date|Notas=Notes|Observaciones=Remarks|Editar producto=Edit product
 Entrada de stock=Stock in|Fecha=Date|Referencia (albarán, pedido...)=Reference (delivery note, order...)|Confirmar=Confirm|Confirmar entrada=Confirm stock in|Confirmar salida=Confirm stock out|Entrada=In|Salida=Out
 Nombre / Razón social=Name / Company|Nombre o razón social=Name or company|Tipo=Type|Persona de contacto=Contact person|Nombre de la persona (opcional)=Person's name (optional)|Teléfono=Phone|email@ejemplo.com=email@example.com|Dirección fiscal=Registered address|Direcciones de envío adicionales=Additional delivery addresses|Dirección=Address|Añadir dirección de envío=Add delivery address|Dirección de envío=Delivery address|Ej: Almacén, Tienda=E.g. Warehouse, Shop|Editar contacto=Edit contact|Fiscal=Registered|Envío=Delivery
@@ -1523,7 +1523,7 @@ function rPlanning(){
   const sum=k=>delMes.reduce((s,p)=>s+(parseFloat(p[k])||0),0);
   const tar=(g,n,col)=>`<button class="mc mc-btn${_plGrupo===g||(g===5&&verCob)?' on':''}" onclick="filtrarGrupo(${g})" title="${g===5?'Ver u ocultar los cobrados':'Ver solo estos'}"><div class="mc-l">${g===5?'✅ Cobrados':GRUPOS[g].cor}</div><div class="mc-v" style="color:var(--${n&&g!==5?col:'ok'}-txt)">${n}</div></button>`;
   document.getElementById('mplan').innerHTML=tar(1,porGrupo[1].length,'al')+tar(2,porGrupo[2].length,'wn')+tar(3,porGrupo[3].length,'wn')+tar(4,porGrupo[4].length,'mv')+tar(5,cobrados.length,'ok')
-    +`<div class="mc no-alm"><div class="mc-l">💶 Comisión</div><div class="mc-v" style="color:var(--ok-txt);font-size:18px">${eur(sum('comision'))}</div></div>`;
+    +`<div class="mc"><div class="mc-l">💶 Comisión</div><div class="mc-v" style="color:var(--ok-txt);font-size:18px">${eur(sum('comision'))}</div></div>`;
   document.getElementById('pltot').textContent=`${nomMes[0].toUpperCase()+nomMes.slice(1)}: ${delMes.length} camiones · palets ${sum('pal_regular')} Regular + ${sum('pal_zero')} Zero · ${delMes.filter(p=>p.etiquetada==='si').length} etiquetados`;
 
   // Avisos: solo lo urgente, en una línea por tipo
@@ -1553,7 +1553,7 @@ function rPlanning(){
       <td style="white-space:nowrap">${fd(p.fecha_carga)||'—'}</td>
       <td style="white-space:nowrap;color:var(--txt2)">${fd(p.fecha_pedido)||'—'}</td>
       <td style="text-align:right;white-space:nowrap">${precio(p)||'—'}</td>
-      <td class="no-alm" style="text-align:right;white-space:nowrap">${p.comision?eur(parseFloat(p.comision)):'—'}</td>
+      <td style="text-align:right;white-space:nowrap">${p.comision?eur(parseFloat(p.comision)):'—'}</td>
       <td style="white-space:nowrap">
         <button class="btn sm wa" onclick="sendWA(${p.id})" title="WhatsApp">💬</button>
         <button class="btn sm no-alm" onclick="openPedido(${p.id})" title="Editar">✏️</button>
@@ -1690,10 +1690,10 @@ function rComisiones(){
     const cambio=c&&firma(lista)!==firma([...ahora,...movidos]);
     return `<details class="semana${c?' cerrada':''}" data-sem="${l}"${(primera?!c:abiertas.has(l))?' open':''}>
       <summary><span class="sem-tit">Semana del ${fd(l)} al ${fd(masDias(l,6))}</span><span class="pbdg pbdg-${c?5:2}">${c?'🔒 Cerrada el '+fd(c.cerrada):'Abierta'}</span><span class="sem-tot">${euros(total)}</span></summary>
-      ${cambio?`<div class="precio-aviso ojo"><span>⚠️ Algún camión ha cambiado después del cierre. Ahora sumaría ${euros(sumaCom(ahora))}. Para actualizarla, reábrela y vuelve a cerrarla.</span></div>`:''}
-      ${lista.map(x=>`<div class="sem-fila"><span class="sem-dia">${fd(x.dia).slice(0,5)}</span><span class="sem-cli">${esc(x.cliente||'—')}<small>${esc(x.proveedor)}${x.etiq?' · ETIQ':''}</small></span>${c?`<b>${euros(x.comision)}</b>`:`<button class="btn sm${x.comision?'':' paso ok'}" onclick="rapido(${+x.id},'comision')">${x.comision?euros(x.comision):'Poner comisión'}</button>`}</div>`).join('')}
+      ${cambio&&_rol==='todo'?`<div class="precio-aviso ojo"><span>⚠️ Algún camión ha cambiado después del cierre. Ahora sumaría ${euros(sumaCom(ahora))}. Para actualizarla, reábrela y vuelve a cerrarla.</span></div>`:''}
+      ${lista.map(x=>`<div class="sem-fila"><span class="sem-dia">${fd(x.dia).slice(0,5)}</span><span class="sem-cli">${esc(x.cliente||'—')}<small>${esc(x.proveedor)}${x.etiq?' · ETIQ':''}</small></span>${c||!puede('comision')?`<b>${x.comision?euros(x.comision):'Sin comisión'}</b>`:`<button class="btn sm${x.comision?'':' paso ok'}" onclick="rapido(${+x.id},'comision')">${x.comision?euros(x.comision):'Poner comisión'}</button>`}</div>`).join('')}
       ${otra.map(([p,s])=>`<div class="sem-fila" style="color:var(--txt2)"><span class="sem-dia">${fd(diaPlanning(p)).slice(0,5)}</span><span class="sem-cli">${esc(p.cliente||'—')}<small>Ya pagado en la semana del ${fd(s)}</small></span><b>—</b></div>`).join('')}
-      <div class="sem-pie"><span>${lista.length} ${lista.length===1?'camión':'camiones'}${sin?` · ${sin} sin comisión`:''}</span>${c?`<button class="btn sm" onclick="reabrirSemana('${l}')">Reabrir</button>`:lista.length?`<button class="btn p" onclick="cerrarSemana('${l}')">🔒 Cerrar semana</button>`:''}</div>
+      <div class="sem-pie"><span>${lista.length} ${lista.length===1?'camión':'camiones'}${sin?` · ${sin} sin comisión`:''}</span>${_rol!=='todo'?'':c?`<button class="btn sm" onclick="reabrirSemana('${l}')">Reabrir</button>`:lista.length?`<button class="btn p" onclick="cerrarSemana('${l}')">🔒 Cerrar semana</button>`:''}</div>
     </details>`;
   }).join('');
   document.getElementById('com-tot').innerHTML=`<div class="mc"><div class="mc-l">Por cerrar</div><div class="mc-v" style="color:var(--wn-txt)">${euros(abierto)}</div></div><div class="mc"><div class="mc-l">🔒 Cerrado</div><div class="mc-v" style="color:var(--ok-txt)">${euros(cerrado)}</div></div>`;
@@ -3185,7 +3185,7 @@ async function refreshData(manual=false){
     sbGet(T_MOV),
     sbGet(T_CON),
     sbGet(T_ENT),
-    _rol==='todo'?sbGet(T_CIE):[],
+    _rol!=='pedidos'?sbGet(T_CIE):[],
     sbGet(T_AJU),
     sbGet(T_JUS,JUS_COLS)
   ]);
